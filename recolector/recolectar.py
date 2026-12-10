@@ -52,11 +52,15 @@ TEMAS = {
     "internacional": "Internacional",
     "economia": "Economía",
     "sociedad": "Sociedad",
-    "ciencia": "Ciencia, salud y tecnología",
+    "ciencia": "Ciencia y tecnología",
     "cultura": "Cultura",
-    "deportes": "Deportes",
-    "gente": "Gente y ocio",
 }
+# Temas que se usan para clasificar pero no se publican: no son noticias para comparar enfoques
+TEMAS_DESCARTADOS = {"deportes", "gente"}
+# Solo en estos temas tiene sentido hablar de «puntos ciegos» ideológicos
+TEMAS_CIEGOS = {"espana", "internacional", "economia", "sociedad"}
+PARECIDO_LADO_AUSENTE = 0.60  # si el otro lado tiene un titular así de parecido, no es punto ciego
+BLANDURA_CIEGOS = 0.55  # los puntos ciegos solo se marcan en noticias claramente duras
 
 # Primer o segundo tramo de la URL (o etiqueta del RSS) -> tema
 SECCIONES = {
@@ -82,7 +86,43 @@ SECCIONES = {
 }
 
 OPINION = {"opinion", "opiniones", "editorial", "editoriales", "tribuna", "columnistas", "blogs",
-           "firmas", "cartas-al-director", "el-blog"}
+           "firmas", "cartas-al-director", "el-blog", "ideas", "columnas", "la-tribuna", "analisis-opinion"}
+
+# Secciones blandas: opinión, ocio, consejos, deportes, famosos... Se usan para entrenar el filtro
+# y después se descartan.
+BLANDAS = OPINION | {
+    "gente", "television", "tele", "icon", "estilo", "smoda", "moda", "belleza", "gastronomia", "recetas",
+    "viajes", "comer", "magazine", "famosos", "corazon", "celebrities", "loterias", "loteria", "horoscopo",
+    "el-comidista", "cinemania", "cool", "curiosidades", "bienestar", "buenavida", "okgreen", "ok-vs-ko",
+    "consumoclaro", "spin", "motor", "yodona", "play", "podcast", "podcasts", "programas", "salud",
+    "vida-sana", "cuidate", "mascotas", "decoracion", "fueradeserie", "lifestyle", "tendencias", "planes",
+    "ocio", "familia", "bebes", "mamas-papas", "deportes", "futbol", "baloncesto", "tenis", "formula-1",
+    "motociclismo", "ciclismo", "tikitakas", "series", "videos", "video", "fotos", "fotogalerias",
+}
+
+# Secciones de noticias duras (ejemplos negativos del filtro). «nacional» y «noticias» no valen:
+# algunos medios meten ahí de todo.
+DURAS = {
+    "espana", "politica", "elecciones", "tribunales", "justicia", "internacional", "mundo", "america",
+    "europa", "economia", "mercados", "empresas", "vivienda", "empleo", "lainformacion", "sociedad",
+    "sucesos", "educacion", "ciencia", "clima-y-medio-ambiente", "medio-ambiente", "tecnologia", "defensa",
+    "union-europea", "elecciones-generales", "casa-real",
+}
+
+# Piezas de servicio y SEO que no son noticia aunque vengan en secciones serias
+SERVICIO = re.compile("|".join([
+    r"\btrucos?\b", r"\bconsejos para\b", r"\blos consejos de\b", r"\blo que (debes|tienes que|hay que) saber\b", r"\bas[íi] (puedes|podr[áa]s|es como)\b",
+    r"\blos? mejores\b", r"\blas mejores\b", r"\brecetas?\b", r"\bhor[óo]scopo", r"\bdieta\b", r"\badelgaz",
+    r"\bla psicolog[íi]a (explica|dice)\b", r"seg[úu]n (la psicolog[íi]a|la ciencia|un experto|una experta|los expertos)",
+    r"\bel error (de|que)\b", r"\bcompara \d+ modelos\b", r"\bcupones?\b", r"desde [\d.,]+ ?€",
+    r"\bloter[íi]a\b", r"\bel gordo\b", r"\bvillancicos?\b", r"\bm[áa]s elegantes\b", r"\bzod[íi]aco\b",
+    r"\bmenstruaci", r"\b(resultados? (de la )?once|comprobar (n[úu]mero|bonoloto|primitiva|euromillones|loter[íi]a)|bonoloto|euromillones|la primitiva)\b",
+    r"^\d{1,2}:\d{2} ?h ?\|", r"\|\s*(Mediod[íi]a COPE|La Linterna|Herrera en COPE|Hoy por hoy|La Ventana|Hora 25)\b", r"\bplanes (para|de) (este|el) (fin de semana|puente)\b", r"\bqu[ée] ver (hoy|este)\b",
+    r"^[^,]{3,40}, (abogad[oa]|economista|mec[áa]nic[oa]|psic[óo]log[oa]|nutricionista|m[ée]dic[oa]|"
+    r"expert[oa]|fontaner[oa]|asesor[a]? fiscal|gestor[a]?|dentista|veterinari[oa]|arquitect[oa]|ingenier[oa]|"
+    r"enfermer[oa]|electricista|farmac[ée]utic[oa]|dermat[óo]log[oa]|cardi[óo]log[oa]|fisioterapeuta|"
+    r"agente inmobiliario|tasador[a]?|camioner[oa]|jardiner[oa]|cociner[oa]|chef|inspector[a]? de hacienda)\b",
+]), re.IGNORECASE)
 
 # Secciones que no queremos: compras, publicidad y noticias locales
 EXCLUIR = {
@@ -210,19 +250,18 @@ def tramos_url(enlace: str) -> list[str]:
     return [t for t in ruta.split("/") if t][:3]
 
 
-def clasificar_por_reglas(enlace: str, etiquetas: list[str], titulo: str):
-    """Devuelve (tema | None, es_opinion, excluir)."""
+def clasificar_por_reglas(enlace: str, etiquetas: list[str], titulo: str) -> dict:
+    """Mira las secciones de la URL y las etiquetas del RSS."""
     tramos = tramos_url(enlace)
     # En la URL solo miramos las secciones (no el último tramo, que es el titular)
-    secciones = [t for t in tramos[:2] if not re.search(r"\d{4}|\.html?$|-.*-.*-", t)]
+    secciones = [t for t in tramos[:3] if not re.search(r"\d{4}|\.html?$|-.*-.*-", t)]
     claves = secciones + [sin_tildes(e.lower()).replace(" ", "-") for e in etiquetas[:3]]
-    if any(c in EXCLUIR for c in secciones):
-        return None, False, True
-    opinion = any(c in OPINION for c in claves) or bool(re.match(r"^(tribuna|opini[óo]n|editorial)\b", titulo, re.I))
-    for clave in claves:
-        if clave in SECCIONES:
-            return SECCIONES[clave], opinion, False
-    return None, opinion, False
+    if any(c in EXCLUIR for c in secciones[:2]):
+        return {"excluir": True}
+    blanda = any(c in BLANDAS for c in claves) or bool(re.match(r"^(tribuna|opini[óo]n|editorial)\b", titulo, re.I))
+    tema = next((SECCIONES[c] for c in claves if c in SECCIONES), None)
+    dura = not blanda and any(c in DURAS for c in secciones[:2])
+    return {"excluir": False, "tema": tema, "blanda": blanda, "dura": dura}
 
 
 def tema_por_palabras(titulo: str) -> str | None:
@@ -259,8 +298,8 @@ def leer_feed(medio: dict, url: str, google: bool = False) -> list[dict]:
             fuente = ""
             etiquetas = [t.get("term", "") for t in entrada.get("tags", []) if t.get("term")]
         fecha = fecha_de(entrada)
-        tema, opinion, excluir = clasificar_por_reglas(enlace, etiquetas, titulo)
-        if excluir:
+        reglas = clasificar_por_reglas(enlace, etiquetas, titulo)
+        if reglas["excluir"]:
             continue
         articulos.append({
             "id": ident(enlace),
@@ -269,11 +308,11 @@ def leer_feed(medio: dict, url: str, google: bool = False) -> list[dict]:
             "resumen": resumen if resumen != titulo else "",
             "enlace": enlace,
             "fecha": (fecha or AHORA).isoformat(timespec="minutes"),
-            "tema_regla": tema,
-            "opinion": opinion,
+            "tema_regla": reglas["tema"],
             "amarillismo": amarillismo(titulo),
             "via": "google" if google else "rss",
             "_fuente": fuente,
+            "_etiquetas": etiquetas[:3],
         })
     return articulos
 
@@ -327,6 +366,7 @@ def cargar_anteriores() -> list[dict]:
     for historia in previo.get("historias", []):
         for a in historia.get("articulos", []):
             a = dict(a)
+            a.pop("opinion", None)
             a.setdefault("tema_regla", None)
             a.setdefault("via", "rss")
             articulos.append(a)
@@ -401,6 +441,62 @@ def completar_temas(articulos: list[dict], matriz: np.ndarray) -> None:
         a["tema"] = tema or tema_por_palabras(a["titulo"]) or "sociedad"
 
 
+def rasgos(a: dict) -> list[float]:
+    t = a["titulo"]
+    return [len(t.split()) <= 6, ":" in t, '"' in t or "«" in t, bool(re.search(r"\d", t)), t.strip().endswith("?")]
+
+
+def filtrar_blandas(articulos: list[dict], matriz: np.ndarray, verificadores: set[str]) -> tuple[list[int], Counter, list]:
+    """Decide qué artículos se quedan: noticias, no opinión ni piezas blandas.
+
+    1. Reglas: secciones blandas (opinión, ocio, consejos, deportes...) y titulares de servicio.
+    2. Un clasificador que se entrena en cada pasada con los artículos cuya sección es clara
+       (dura o blanda) y se aplica a los que no la tienen (Google News, secciones genéricas).
+    """
+    from sklearn.linear_model import LogisticRegression
+
+    reglas = [clasificar_por_reglas(a["enlace"], a.get("_etiquetas", []), a["titulo"]) for a in articulos]
+    X = np.hstack([matriz, np.array([rasgos(a) for a in articulos], dtype=np.float32)])
+    y_idx = [i for i, r in enumerate(reglas) if not r["excluir"] and (r["blanda"] or r["dura"])]
+    y = np.array([1 if reglas[i]["blanda"] else 0 for i in y_idx])
+    prob = np.zeros(len(articulos))
+    if len(y) and y.sum() >= 40 and (len(y) - y.sum()) >= 40:
+        modelo = LogisticRegression(max_iter=2000, C=2.0, class_weight="balanced")
+        modelo.fit(X[y_idx], y)
+        prob = modelo.predict_proba(X)[:, 1]
+
+    quedan, motivos, lista = [], Counter(), []
+    for i, (a, r) in enumerate(zip(articulos, reglas)):
+        antes = sum(motivos.values())
+        if a["medio"] in verificadores:
+            quedan.append(i)
+            continue
+        if r["excluir"]:
+            motivos["local o compras"] += 1
+        elif r["blanda"]:
+            motivos["sección de opinión u ocio"] += 1
+        elif SERVICIO.search(a["titulo"]):
+            motivos["pieza de servicio"] += 1
+        elif a.get("tema_regla") in TEMAS_DESCARTADOS or (
+                a.get("tema") in TEMAS_DESCARTADOS and (prob[i] > 0.75 or tema_por_palabras(a["titulo"]) in TEMAS_DESCARTADOS)):
+            motivos["deportes o gente"] += 1
+        elif prob[i] > (0.95 if r["dura"] else 0.90):
+            motivos["parece opinión u ocio"] += 1
+        else:
+            a["pb"] = round(float(prob[i]), 2)   # probabilidad de ser opinión u ocio
+            if a.get("tema") in TEMAS_DESCARTADOS:
+                # el vecino más parecido era de ocio o deportes, pero esto parece noticia
+                palabras_tema = tema_por_palabras(a["titulo"])
+                a["tema"] = palabras_tema if palabras_tema in TEMAS else "sociedad"
+            quedan.append(i)
+        if sum(motivos.values()) > antes and not r["excluir"]:
+            lista.append({"medio": a["medio"], "titulo": a["titulo"], "p": round(float(prob[i]), 2),
+                          "motivo": ("seccion" if r["blanda"] else "servicio" if SERVICIO.search(a["titulo"])
+                                     else "tema" if (a.get("tema_regla") in TEMAS_DESCARTADOS or a.get("tema") in TEMAS_DESCARTADOS)
+                                     else "clasificador")})
+    return quedan, motivos, lista
+
+
 def tramo_de(escala: float, tramos: list[dict]) -> str:
     for t in tramos:
         if escala <= t["hasta"]:
@@ -416,6 +512,8 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
     def escala(m):
         return medios[m].get("escala")
 
+    izquierda_idx = [i for i, a in enumerate(articulos) if escala(a["medio"]) is not None and escala(a["medio"]) < 5]
+    derecha_idx = [i for i, a in enumerate(articulos) if escala(a["medio"]) is not None and escala(a["medio"]) > 6]
     izquierda_total = sum(1 for m in medios if escala(m) is not None and escala(m) < 5)
     derecha_total = sum(1 for m in medios if escala(m) is not None and escala(m) > 6)
     historias = []
@@ -423,8 +521,8 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
         arts = [articulos[i] for i in indices]
         centro = matriz[indices].mean(axis=0)
         cercania = matriz[indices] @ centro
-        # titular representativo: el más cercano al centro, penalizando verificadores, opinión y amarillismo
-        orden = sorted(range(len(indices)), key=lambda k: (escala(arts[k]["medio"]) is None, arts[k]["opinion"],
+        # titular representativo: el más cercano al centro, penalizando verificadores y amarillismo
+        orden = sorted(range(len(indices)), key=lambda k: (escala(arts[k]["medio"]) is None, arts[k].get("pb", 0) > 0.5,
                                                           arts[k]["amarillismo"] > 0, -cercania[k]))
         principal = arts[orden[0]]
         verificadores = sorted({a["medio"] for a in arts if escala(a["medio"]) is None})
@@ -433,21 +531,41 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
         cobertura = Counter(tramo_de(medios[m]["escala"], tramos) for m in medios_en)
         izq = sum(1 for m in medios_en if medios[m]["escala"] < 5)
         der = sum(1 for m in medios_en if medios[m]["escala"] > 6)
-        punto_ciego = None
-        if (izq >= 3 and der == 0) or (izq >= 5 and der <= 1):
-            punto_ciego = "derecha"      # la derecha apenas lo cuenta
-        elif (der >= 3 and izq == 0) or (der >= 5 and izq <= 1):
-            punto_ciego = "izquierda"    # la izquierda apenas lo cuenta
-
         temas = Counter()
         for a in arts:
             temas[a["tema"]] += 2 if a.get("tema_regla") else 1
+        tema = temas.most_common(1)[0][0]
+
+        # cohesión: parecido medio entre titulares (alto = mismo hecho; bajo = mismo tema general)
+        n = len(indices)
+        if n >= 2:
+            sim = matriz[indices] @ matriz[indices].T
+            cohesion = float((sim.sum() - n) / (n * n - n))
+        else:
+            cohesion = 1.0
+
+        blandura = float(np.median([a.get("pb", 0) for a in arts]))
+        punto_ciego = None
+        if tema in TEMAS_CIEGOS and blandura < BLANDURA_CIEGOS:
+            if (izq >= 3 and der == 0) or (izq >= 5 and der <= 1):
+                punto_ciego = "derecha"      # la derecha apenas lo cuenta
+            elif (der >= 3 and izq == 0) or (der >= 5 and izq <= 1):
+                punto_ciego = "izquierda"    # la izquierda apenas lo cuenta
+        if punto_ciego:
+            # ¿El lado ausente lo ha contado en otra agrupación? (la agrupación a veces parte una noticia en dos)
+            lado = derecha_idx if punto_ciego == "derecha" else izquierda_idx
+            fuera = [j for j in lado if j not in set(indices)]
+            if fuera:
+                c = centro / (np.linalg.norm(centro) + 1e-9)
+                parecido = float((matriz[fuera] @ c).max())
+                if parecido >= PARECIDO_LADO_AUSENTE:
+                    punto_ciego = None
         fechas = sorted(a["fecha"] for a in arts)
         historias.append({
             "id": ident(min(a["enlace"] for a in arts)),
             "titulo": principal["titulo"],
             "resumen": principal.get("resumen", ""),
-            "tema": temas.most_common(1)[0][0],
+            "tema": tema,
             "primera": fechas[0],
             "ultima": fechas[-1],
             "n_medios": len(medios_en),
@@ -456,8 +574,8 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
             "izquierda": izq,
             "derecha": der,
             "punto_ciego": punto_ciego,
+            "cohesion": round(cohesion, 2),
             "verificadores": verificadores,
-            "solo_opinion": all(a["opinion"] for a in arts),
             "articulos": [
                 {k: v for k, v in a.items() if not k.startswith("_")}
                 for a in sorted(arts, key=lambda a: (escala(a["medio"]) if escala(a["medio"]) is not None else 99,
@@ -503,6 +621,11 @@ def main() -> int:
     textos = [a["titulo"] + ". " + a.get("resumen", "")[:160] for a in todos]
     matriz = vectores(textos)
     completar_temas(todos, matriz)
+    verificadores = {m["id"] for m in fuentes if m.get("verificador")}
+    quedan, descartes, lista_descartes = filtrar_blandas(todos, matriz, verificadores)
+    todos = [todos[i] for i in quedan]
+    textos = [textos[i] for i in quedan]
+    matriz = matriz[quedan]
     etiquetas = agrupar(matriz, textos)
     historias, izq_total, der_total = construir_historias(todos, matriz, etiquetas, medios, tramos)
 
@@ -521,9 +644,11 @@ def main() -> int:
     ESTADO.write_text(json.dumps({"generado": salida["generado"], "articulos": len(todos),
                                   "historias": len(historias),
                                   "varios_medios": sum(1 for h in historias if h["n_medios"] >= 2),
+                                  "descartados": dict(descartes),
+                                  "lista_descartados": [d for d in lista_descartes if d["motivo"] != "seccion"][:400],
                                   "medios": estados}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(todos)} artículos, {len(historias)} historias "
-          f"({salida and sum(1 for h in historias if h['n_medios'] >= 2)} con varios medios)")
+          f"({sum(1 for h in historias if h['n_medios'] >= 2)} con varios medios). Descartados: {dict(descartes)}")
     for e in estados:
         fallos = [f for f in e["feeds"] if not f["ok"]]
         print(f"  {e['medio']:15s} {e['articulos']:4d}" + (f"  FALLOS: {len(fallos)}" if fallos else ""))

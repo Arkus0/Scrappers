@@ -7,7 +7,7 @@
   var CLAVE = "panorama.v1";
   var TRAMOS = ["izq", "cizq", "centro", "cder", "der"];
   var NOMBRE_TRAMO = { izq: "Izquierda", cizq: "Centroizquierda", centro: "Centro", cder: "Centroderecha", der: "Derecha", verificador: "Verificador" };
-  var PESO_BASE = { espana: 1, internacional: 1, economia: 1, sociedad: 0.9, ciencia: 0.9, cultura: 0.8, deportes: 0.7, gente: 0.5 };
+  var PESO_BASE = { espana: 1, internacional: 1, economia: 1, sociedad: 0.9, ciencia: 0.9, cultura: 0.6 };
 
   var datos = null;
   var porId = {};
@@ -18,7 +18,7 @@
   // ------------------------------------------------------------------ estado
   var estado = cargar();
   function cargar() {
-    var vacio = { votos: {}, interes: {}, clics: {}, temasOff: {}, ajustes: { ciegas: true, soloVarios: true, opinion: false } };
+    var vacio = { votos: {}, interes: {}, clics: {}, temasOff: {}, ajustes: { ciegas: true, soloVarios: true } };
     try {
       var guardado = JSON.parse(localStorage.getItem(CLAVE));
       if (guardado && guardado.votos) {
@@ -113,6 +113,8 @@
       var conEscala = h.medios.map(function (m) { return medio(m).escala; }).filter(function (x) { return x != null; });
       h.media = conEscala.length ? conEscala.reduce(function (a, b) { return a + b; }, 0) / conEscala.length : null;
       h.edad = horasDesde(h.ultima);
+      var pbs = h.articulos.map(function (a) { return a.pb || 0; }).sort(function (a, b) { return a - b; });
+      h.blandura = pbs.length ? pbs[Math.floor(pbs.length / 2)] : 0;
     });
   }
 
@@ -121,7 +123,6 @@
     return datos.historias.filter(function (h) {
       if (temaActivo !== "todos" && h.tema !== temaActivo) return false;
       if (temaActivo === "todos" && estado.temasOff[h.tema]) return false;
-      if (!aj.opinion && h.solo_opinion) return false;
       if (estado.interes[h.id] && estado.interes[h.id].v < 0) return false;
       return true;
     });
@@ -183,7 +184,7 @@
     lista.forEach(function (h) {
       var interes = estado.interes[h.id] && estado.interes[h.id].v > 0 ? 1.3 : 1;
       h.puntos = pesoTema(h.tema) * interes * (1 + Math.log(h.n_medios + 1) / Math.LN2) * Math.exp(-h.edad / 14) *
-        (h.verificadores && h.verificadores.length ? 1.15 : 1);
+        (h.verificadores && h.verificadores.length ? 1.15 : 1) * (1 - 0.6 * h.blandura);
     });
     lista.sort(function (a, b) { return b.puntos - a.puntos; });
     var html = '<p class="explica">Cada noticia junta los titulares de todos los medios que la cuentan. La barra muestra de qué lado vienen.</p>';
@@ -218,12 +219,12 @@
     var salida = [];
 
     if (modoMirada === "contrarias") {
-      html += '<p class="explica">Titulares de medios alejados de tu perfil (' + coma(p) + '), en noticias que cuentan varios medios. Sin opinión y sin titulares sensacionalistas.</p>';
+      html += '<p class="explica">Titulares de medios alejados de tu perfil (' + coma(p) + '), en noticias que cuentan varios medios y sin titulares sensacionalistas.</p>';
       lista.forEach(function (h) {
         var mejor = null, afin = null;
         h.articulos.forEach(function (a) {
           var e = medio(a.medio).escala;
-          if (e == null || a.opinion) return;
+          if (e == null) return;
           var d = Math.abs(e - p);
           if (d >= 1.5 && a.amarillismo === 0 && (!mejor || d > mejor.d)) mejor = { a: a, d: d };
           if (!afin || d < afin.d) afin = { a: a, d: d };
@@ -286,12 +287,11 @@
     var aj = estado.ajustes;
     html += '<h2 class="seccion-titulo">Ajustes</h2><div class="tarjeta">' +
       interruptor("ciegas", "Titulares a ciegas (el medio se ve después de votar)", aj.ciegas) +
-      interruptor("soloVarios", "Solo noticias que cuentan varios medios", aj.soloVarios) +
-      interruptor("opinion", "Incluir noticias que solo son opinión", aj.opinion) + "</div>";
+      interruptor("soloVarios", "Solo noticias que cuentan varios medios", aj.soloVarios) + "</div>";
 
     html += '<h2 class="seccion-titulo">Medios y método</h2><div class="tarjeta"><p class="explica" style="margin:0 0 8px">' +
       "La posición de cada medio es la media que le da la ciudadanía en la escala del 1 (izquierda) al 10 (derecha) del " +
-      '<a href="' + esc(datos.escala.enlace) + '" target="_blank" rel="noopener">' + esc(datos.escala.fuente) + "</a>. No es una opinión de la app.</p>" +
+      '<a href="' + esc(datos.escala.enlace) + '" target="_blank" rel="noopener">' + esc(datos.escala.fuente) + "</a>. No es una opinión de la app: es lo que percibe la gente encuestada (15.017 entrevistas). Los cortes entre tramos son una convención: izquierda por debajo de 4, centroizquierda de 4 a 4,99, centro de 5 a 6, centroderecha hasta 7 y derecha por encima. Como referencia, en esa misma encuesta la ciudadanía se sitúa de media en 4,97.</p>" +
       '<table class="medios">' + Object.keys(datos.medios).filter(function (m) { return datos.medios[m].escala != null; })
         .sort(function (a, b) { return datos.medios[a].escala - datos.medios[b].escala; })
         .map(function (m) {
@@ -300,7 +300,7 @@
         }).join("") + "</table>" +
       '<p class="explica" style="margin:10px 0 0">Verificadores (no cuentan en la escala): ' +
       Object.keys(datos.medios).filter(function (m) { return datos.medios[m].escala == null; }).map(function (m) { return esc(datos.medios[m].nombre); }).join(", ") +
-      ". Las noticias se agrupan por parecido de titulares. El amarillismo se detecta por expresiones y signos del titular.</p></div>";
+      ". Las noticias se agrupan por parecido de titulares. Se descartan la opinión, el ocio, los deportes y las piezas de consejos; el amarillismo se detecta por expresiones y signos del titular.</p></div>";
 
     html += '<div class="pie">Tus votos y tu perfil se guardan solo en este navegador. <button class="boton peligro" id="borrar" style="margin-top:10px;display:block">Borrar mis datos</button></div>';
     return html;
@@ -396,7 +396,7 @@
     var visto = !ciegas || voto !== 0 || estado.clics[a.id];
     if (!visto) marca = "";
     var cabecera = visto
-      ? "<b>" + esc(m.nombre) + "</b>" + (m.escala != null ? " · " + NOMBRE_TRAMO[m.tramo] + " (" + coma(m.escala) + ")" : " · Verificación") + (a.opinion ? " · Opinión" : "")
+      ? "<b>" + esc(m.nombre) + "</b>" + (m.escala != null ? " · " + NOMBRE_TRAMO[m.tramo] + " (" + coma(m.escala) + ")" : " · Verificación")
       : "Medio oculto";
     var amarillo = a.amarillismo >= 2 ? ' · <span style="color:var(--mal)">titular sensacionalista</span>' : "";
     var votos = m.escala == null ? "" :

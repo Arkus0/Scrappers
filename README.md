@@ -27,6 +27,9 @@ centro 5–6, centroderecha 6–7, derecha > 7. Datos y fuente de cada medio en 
 GitHub Action (cada hora) → recolector/recolectar.py
    RSS de cada medio (o Google News si el medio no tiene RSS)
    → agrupa titulares de la misma noticia (embeddings multilingües + palabras en común)
+   → descarta opinión, ocio, deportes y piezas de consejos o compras: por sección de la URL, por
+     expresiones del titular y con un clasificador que se entrena en cada pasada con los artículos
+     de sección clara y se aplica a los que no la tienen (los de Google News, por ejemplo)
    → tema por sección de la URL, amarillismo por expresiones del titular
    → noticias.json en la rama `datos` (un único commit que se sobrescribe: el repo no crece)
 
@@ -45,7 +48,7 @@ python -m http.server 8000                         # y abre:
 # http://localhost:8000/public/?datos=/data/noticias.json
 ```
 
-`estado.json` (en la rama `datos`) dice qué feeds han fallado en la última pasada.
+`estado.json` (en la rama `datos`) dice qué feeds han fallado en la última pasada y qué titulares se han descartado y por qué.
 
 ## Próximos pasos
 
