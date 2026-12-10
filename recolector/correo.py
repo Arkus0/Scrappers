@@ -40,7 +40,7 @@ NOTICIAS = RAIZ / "data" / "noticias.json"
 SB = "https://jpuzbsffkxmlhkjrsrkj.supabase.co"
 SB_KEY = ("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwdXpic2Zma3htbGhranJzcmtqIiwicm9sZSI6"
           "ImFub24iLCJpYXQiOjE3OTI5MjEyNjAsImV4cCI6MjEwODQ5NzI2MH0.3ze0FCX_rFgaDUlWovZW73BKXSPi65Ix219gIzyr5HE")
-URL_APP = (os.environ.get("PANORAMA_URL") or "https://scrappers-arkus0s-projects.vercel.app").rstrip("/")
+URL_APP = (os.environ.get("PANORAMA_URL") or "https://panorama-arkus0s-projects.vercel.app").rstrip("/")
 PESO_BASE = {"espana": 1, "internacional": 1, "economia": 1, "sociedad": 0.9, "ciencia": 0.9, "cultura": 0.6}
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
