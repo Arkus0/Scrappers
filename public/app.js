@@ -100,6 +100,7 @@
   }
   function coma(n, d) { return n.toFixed(d === undefined ? 1 : d).replace(".", ","); }
   function medio(id) { return datos.medios[id] || { nombre: id, escala: null, tramo: "centro" }; }
+  function nota(m) { return m.escala == null ? "" : (m.estimada ? "≈" : "") + coma(m.escala); }
   function tramoDe(x) {
     var t = datos.escala.tramos;
     for (var i = 0; i < t.length; i++) if (x <= t[i].hasta) return t[i].id;
@@ -198,14 +199,14 @@
   // ================================================================== piezas
   function franja(h, conYo) {
     var filas = [], html = "";
-    var lista = h.medios.map(function (m) { return { m: m, e: medio(m).escala, t: medio(m).tramo }; })
+    var lista = h.medios.map(function (m) { return { m: m, e: medio(m).escala, t: medio(m).tramo, est: medio(m).estimada }; })
       .filter(function (x) { return x.e != null; }).sort(function (a, b) { return a.e - b.e; });
     lista.forEach(function (x) {
       var fila = 0;
       while (filas[fila] != null && x.e - filas[fila] < 0.28) fila++;
       filas[fila] = x.e;
       var top = [7, 1, 13][Math.min(fila, 2)];
-      html += '<span class="punto-medio p-' + x.t + '" style="left:' + ((x.e - 1) / 9 * 100) + "%;top:" + top + 'px" title="' + esc(medio(x.m).nombre) + '"></span>';
+      html += '<span class="punto-medio p-' + x.t + (x.est ? " estimada" : "") + '" style="left:' + ((x.e - 1) / 9 * 100) + "%;top:" + top + 'px" title="' + esc(medio(x.m).nombre) + '"></span>';
     });
     if (conYo) {
       var pf = perfil();
@@ -302,7 +303,7 @@
       });
       salida.sort(function (x, y) { return pesoTema(y.h.tema) * Math.exp(-y.h.edad / 14) - pesoTema(x.h.tema) * Math.exp(-x.h.edad / 14); });
       html += salida.length ? salida.slice(0, 60).map(function (s) {
-        var extra = '<div class="contraste"><div class="quien">Así lo cuenta <b>' + esc(medio(s.lejos.medio).nombre) + "</b> (" + coma(medio(s.lejos.medio).escala) + ")</div><p>" + esc(s.lejos.titulo) + "</p>";
+        var extra = '<div class="contraste"><div class="quien">Así lo cuenta <b>' + esc(medio(s.lejos.medio).nombre) + "</b> (" + nota(medio(s.lejos.medio)) + ")</div><p>" + esc(s.lejos.titulo) + "</p>";
         if (s.cerca) extra += '<div class="quien">Y así uno de tus medios cercanos, <b>' + esc(medio(s.cerca.medio).nombre) + "</b></div><p>" + esc(s.cerca.titulo) + "</p>";
         return tarjeta(s.h, extra + "</div>");
       }).join("") : vacio("Ahora mismo no hay ninguna.");
@@ -360,7 +361,8 @@
     } else {
       html += '<p class="explica" style="margin:0 0 8px">Cada mañana: las noticias del día contadas por los dos lados, titulares de tus medios con su contrario, lo que un lado calla y los desmentidos.</p>' +
         '<div class="fila-form"><input type="email" id="correo" placeholder="tu@correo.com" value="' + esc(estado.correo) + '" autocomplete="email">' +
-        '<button class="boton principal" data-accion="suscribir">Apuntarme</button></div>';
+        '<button class="boton principal" data-accion="suscribir">Apuntarme</button></div>' +
+        '<p class="explica" style="margin:8px 0 0">Tu correo solo se usa para enviarte este boletín. Cada correo trae un enlace para darte de baja.</p>';
     }
     html += "</div>";
 
@@ -396,14 +398,20 @@
         .sort(function (a, b) { return datos.medios[a].escala - datos.medios[b].escala; })
         .map(function (m) {
           var x = datos.medios[m];
-          return '<tr><td><i class="punto p-' + x.tramo + '"></i>' + esc(x.nombre) + '</td><td style="color:var(--suave);font-size:12px">' + esc(x.origen) + "</td><td>" + coma(x.escala, 2) + "</td></tr>";
+          return '<tr><td><i class="punto p-' + x.tramo + (x.estimada ? " estimada" : "") + '"></i>' + esc(x.nombre) + '</td><td style="color:var(--suave);font-size:12px">' + esc(x.origen) + "</td><td>" + (x.estimada ? "≈" : "") + coma(x.escala, 2) + "</td></tr>";
         }).join("") + "</table>" +
+      (datos.escala.nota_estimadas ? '<p class="explica" style="margin:10px 0 0"><span class="punto estimada p-centro" style="vertical-align:-1px"></span>' + esc(datos.escala.nota_estimadas) + "</p>" : "") +
       '<p class="explica" style="margin:10px 0 0">Verificadores (no cuentan en la escala): ' +
       Object.keys(datos.medios).filter(function (m) { return datos.medios[m].escala == null; }).map(function (m) { return esc(datos.medios[m].nombre); }).join(", ") +
       ". Se descartan la opinión, el ocio, los deportes y las piezas de consejos.</p></div>";
 
-    html += '<div class="pie"><button class="enlace-boton" data-accion="intro">Ver otra vez cómo funciona</button><br>' +
-      "Tus votos se guardan en este navegador" + (servidor ? " y con tu código personal" : "") + '.<button class="boton peligro" id="borrar" style="margin-top:10px;display:block">Borrar mis datos</button></div>';
+    html += '<h3 class="seccion-titulo">Tus datos</h3><div class="tarjeta"><p class="explica" style="margin:0">' +
+      "<b>Qué se guarda:</b> tus votos, los temas que eliges y lo que abres, en este navegador" +
+      (servidor === false ? "." : " y en el servidor de la app (Supabase, en la UE), con tu código personal. No se guarda tu nombre ni nada que te identifique, salvo el correo si te apuntas.") +
+      "</p><p class=\"explica\" style=\"margin:8px 0 0\"><b>Para qué:</b> calcular tu perfil, tenerlo en otros dispositivos y mandarte el correo de la mañana si lo pides. Nadie más ve tus votos y no se comparten con nadie.</p>" +
+      '<p class="explica" style="margin:8px 0 0"><b>Cómo borrarlo:</b> con el botón de abajo se borra todo, aquí y en el servidor. Para dejar solo el correo, «Darme de baja».</p>' +
+      '<button class="boton peligro ancho" id="borrar">Borrar mis datos</button></div>';
+    html += '<div class="pie"><button class="enlace-boton" data-accion="intro">Ver otra vez cómo funciona</button></div>';
     return html;
   }
   function interruptor(clave, texto, valor) {
@@ -504,7 +512,7 @@
     var m = medio(a.medio);
     var voto = estado.votos[a.id] ? estado.votos[a.id].v : 0;
     var visto = !ciegas || voto !== 0 || estado.clics[a.id];
-    var cabecera = visto ? "<b>" + esc(m.nombre) + "</b>" + (m.escala != null ? " · " + coma(m.escala) : "") : "Medio oculto";
+    var cabecera = visto ? "<b>" + esc(m.nombre) + "</b>" + (m.escala != null ? " · " + nota(m) : "") : "Medio oculto";
     var amarillo = a.amarillismo >= 2 ? ' · <span class="rojo" style="font-weight:600">titular sensacionalista</span>' : "";
     var votos = m.escala == null ? "" :
       '<span class="votos"><button data-voto="1" data-art="' + a.id + '" class="' + (voto > 0 ? "si" : "") + '">👍 Me convence</button>' +
@@ -547,28 +555,64 @@
 
   // ================================================================== juego de 5 titulares
   var juego = null;
+  // Palabras con contenido de un titular (para medir cuánto se parecen dos titulares)
+  var VACIAS = " el la los las un una unos unas de del al a en y o que se su sus por para con sin sobre tras entre ante como mas más no lo le les es son ha han hay ser este esta esto ese esa pero ";
+  function palabrasDe(t) {
+    var limpio = t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ ]/g, " ");
+    var out = {};
+    limpio.split(/\s+/).forEach(function (w) { if (w.length > 2 && VACIAS.indexOf(" " + w + " ") < 0) out[w] = 1; });
+    return out;
+  }
+  function parecido(a, b) {
+    var pa = palabrasDe(a), pb = palabrasDe(b), comunes = 0, total = 0, w;
+    for (w in pa) { total++; if (pb[w]) comunes++; }
+    for (w in pb) if (!pa[w]) total++;
+    return total ? comunes / total : 1;
+  }
   function prepararJuego() {
     var r = azar(String(Date.now()));
-    var candidatas = datos.historias.filter(function (h) {
-      return h.n_medios >= 4 && h.lados.izquierda >= 1 && h.lados.derecha >= 1 && h.blandura < 0.5 &&
-        ["espana", "internacional", "economia", "sociedad"].indexOf(h.tema) >= 0;
-    }).sort(function (a, b) { return (b.n_medios - b.edad / 12) - (a.n_medios - a.edad / 12); }).slice(0, 12);
-    candidatas.forEach(function (h) { h._r = r(); });
-    candidatas.sort(function (a, b) { return a._r - b._r; });
-    var rondas = [];
-    candidatas.forEach(function (h) {
-      if (rondas.length >= 5) return;
-      var buenos = h.articulos.filter(function (a) { return medio(a.medio).escala != null && a.amarillismo === 0; });
-      function extremo(lado, max) {
-        var g = buenos.filter(function (a) { return ladoDe(medio(a.medio).tramo) === lado; });
-        g.sort(function (a, b) { return max ? medio(b.medio).escala - medio(a.medio).escala : medio(a.medio).escala - medio(b.medio).escala; });
-        return g[0];
-      }
-      var op = [extremo("izquierda", false), extremo("centro", false), extremo("derecha", true)].filter(Boolean);
-      if (op.length < 2) return;
-      op.forEach(function (a) { a._r = r(); });
-      op.sort(function (a, b) { return a._r - b._r; });
-      rondas.push({ h: h, op: op });
+    var util = function (a) {
+      return medio(a.medio).escala != null && a.amarillismo === 0 && a.titulo.length > 35 &&
+        !/en directo|última hora|ultima hora|\| directo/i.test(a.titulo);
+    };
+    var candidatas = [];
+    datos.historias.forEach(function (h) {
+      if (!(h.n_medios >= 3 && h.lados.izquierda >= 1 && h.lados.derecha >= 1 && h.blandura < 0.5 && h.edad < 30 &&
+        ["espana", "internacional", "economia", "sociedad"].indexOf(h.tema) >= 0)) return;
+      var buenos = h.articulos.filter(util);
+      var izq = buenos.filter(function (a) { return ladoDe(medio(a.medio).tramo) === "izquierda"; });
+      var der = buenos.filter(function (a) { return ladoDe(medio(a.medio).tramo) === "derecha"; });
+      var cen = buenos.filter(function (a) { return ladoDe(medio(a.medio).tramo) === "centro"; });
+      if (!izq.length || !der.length) return;
+      // el par izquierda-derecha con titulares más distintos
+      var mejor = null;
+      izq.forEach(function (a) {
+        der.forEach(function (b) {
+          var p = parecido(a.titulo, b.titulo);
+          if (!mejor || p < mejor.p) mejor = { p: p, a: a, b: b };
+        });
+      });
+      if (mejor.p > 0.45) return; // demasiado parecidos: no sirven para elegir
+      var op = [mejor.a, mejor.b];
+      // y, si lo hay, un titular de centro distinto de los dos
+      var tercero = null;
+      cen.forEach(function (c) {
+        var p = Math.max(parecido(c.titulo, mejor.a.titulo), parecido(c.titulo, mejor.b.titulo));
+        if (p < 0.45 && (!tercero || p < tercero.p)) tercero = { p: p, c: c };
+      });
+      if (tercero) op.push(tercero.c);
+      candidatas.push({ h: h, op: op, distancia: 1 - mejor.p });
+    });
+    // las noticias con titulares más distintos, con un poco de azar y sin repetir tema más de dos veces
+    candidatas.forEach(function (c) { c.orden = c.distancia + 0.15 * r() + 0.02 * c.h.n_medios; });
+    candidatas.sort(function (a, b) { return b.orden - a.orden; });
+    var rondas = [], porTema = {};
+    candidatas.forEach(function (c) {
+      if (rondas.length >= 5 || (porTema[c.h.tema] || 0) >= 2) return;
+      porTema[c.h.tema] = (porTema[c.h.tema] || 0) + 1;
+      c.op.forEach(function (a) { a._r = r(); });
+      c.op.sort(function (a, b) { return a._r - b._r; });
+      rondas.push({ h: c.h, op: c.op });
     });
     return rondas;
   }
@@ -607,7 +651,7 @@
     var html = '<div class="capa-cuerpo"><h2>Tus elecciones</h2>' +
       (juego.elegidos.length ? juego.elegidos.map(function (e) {
         var m = medio(e.a.medio);
-        return '<div class="titular b-' + m.tramo + '"><div class="medio"><b>' + esc(m.nombre) + "</b> · " + NOMBRE_TRAMO[m.tramo] + " (" + coma(m.escala) + ")</div><p>" + esc(e.a.titulo) + "</p></div>";
+        return '<div class="titular b-' + m.tramo + '"><div class="medio"><b>' + esc(m.nombre) + "</b> · " + NOMBRE_TRAMO[m.tramo] + " (" + nota(m) + ")</div><p>" + esc(e.a.titulo) + "</p></div>";
       }).join("") : '<p class="explica">No has elegido ninguno.</p>');
     if (pf.listo) {
       html += '<div class="ilustra"><div class="cifra">' + coma(pf.p) + ' <small style="font:600 16px var(--sans)">' + NOMBRE_TRAMO[pf.tramo] + "</small></div>" +
@@ -676,12 +720,25 @@
     }
     if (el.id === "borrar") {
       if (el.getAttribute("data-seguro")) {
-        try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ }
-        estado = cargar();
-        estado.intro = true;
-        guardar(true);
-        pintar();
-        aviso("Datos borrados");
+        var codigoViejo = estado.codigo;
+        var borrarLocal = function (msg) {
+          clearTimeout(temporizador);
+          try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ }
+          estado = cargar();
+          estado.intro = true;
+          guardar(true);
+          pintar();
+          aviso(msg);
+        };
+        if (servidor === false) return borrarLocal("Datos borrados");
+        el.textContent = "Borrando…";
+        rpc("pan_borrar_perfil", { p_codigo: codigoViejo })
+          .then(function () { borrarLocal("Datos borrados aquí y en el servidor"); },
+            function () {
+              if (servidor === false) return borrarLocal("Datos borrados");
+              el.textContent = "No se ha podido borrar del servidor. Pulsa para reintentar";
+              el.removeAttribute("data-seguro");
+            });
       } else {
         el.setAttribute("data-seguro", "1");
         el.textContent = "Pulsa otra vez para borrar todo";

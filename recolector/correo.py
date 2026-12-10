@@ -182,7 +182,7 @@ def coma(x: float) -> str:
 def linea_medio(a: dict, medios: dict) -> str:
     m = medios[a["medio"]]
     color = COLOR.get(m["tramo"], "#9c958a")
-    escala = f" · {coma(m['escala'])}" if m["escala"] is not None else ""
+    escala = f" · {'≈' if m.get('estimada') else ''}{coma(m['escala'])}" if m["escala"] is not None else ""
     return (f'<tr><td style="width:4px;background:{color};border-radius:2px"></td><td style="padding:4px 0 8px 10px">'
             f'<div style="font:12px/1.3 Arial,sans-serif;color:#5f6368"><b style="color:#1d1f22">{e(m["nombre"])}</b>{escala}</div>'
             f'<a href="{e(a["enlace"])}" style="font:600 15px/1.35 Georgia,serif;color:#1d1f22;text-decoration:none">{e(a["titulo"])}</a>'

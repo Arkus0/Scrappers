@@ -134,7 +134,8 @@ EXCLUIR = {
     "comunitat-valenciana", "comunidad-valenciana", "cmadrid", "madrid", "euskadi", "pais-vasco",
     "extremadura", "galicia", "murcia", "region-de-murcia", "navarra", "la-rioja", "rioja", "ceuta",
     "melilla", "barcelona", "valencia", "sevilla", "malaga", "bilbao", "zaragoza", "alicante",
-    "castellon", "girona", "tarragona", "lleida", "mallorca",
+    "castellon", "girona", "tarragona", "lleida", "mallorca", "emisoras", "cupones", "descuentos",
+    "comunidad-de-madrid", "andalucía", "asturias", "cantabria", "malaga", "cordoba", "granada", "almeria",
 }
 
 PALABRAS_TEMA = {
@@ -303,7 +304,7 @@ def leer_feed(medio: dict, url: str, google: bool = False) -> list[dict]:
         if reglas["excluir"]:
             continue
         articulos.append({
-            "id": ident(enlace),
+            "id": ident(enlace),  # en los de Google News, el id sale del enlace de Google y no cambia al resolverlo
             "medio": medio["id"],
             "titulo": titulo,
             "resumen": resumen if resumen != titulo else "",
@@ -312,6 +313,7 @@ def leer_feed(medio: dict, url: str, google: bool = False) -> list[dict]:
             "tema_regla": reglas["tema"],
             "amarillismo": amarillismo(titulo),
             "via": "google" if google else "rss",
+            "gn": enlace if google else None,
             "_fuente": fuente,
             "_etiquetas": etiquetas[:3],
         })
@@ -418,7 +420,78 @@ def agrupar(matriz: np.ndarray, textos: list[str]) -> np.ndarray:
     distancia = np.clip(1 - parecido, 0, 2)
     modelo = AgglomerativeClustering(n_clusters=None, metric="precomputed", linkage="average",
                                      distance_threshold=UMBRAL_DISTANCIA)
-    return modelo.fit_predict(distancia)
+    etiquetas = modelo.fit_predict(distancia)
+    return refinar_grupos(etiquetas, matriz, parecido, textos)
+
+
+# Nombres que salen en demasiadas noticias como para decir que dos titulares hablan de lo mismo
+GENERICOS = {sin_tildes(p.lower()) for p in (
+    "Sánchez Pedro Feijóo Alberto Núñez PP PSOE Vox Sumar Podemos Gobierno España Congreso Abascal "
+    "Moncloa Madrid Europa UE EEUU Trump Junts Generalitat Estado Ejecutivo Senado Unión Europea").split()}
+
+
+def anclas(titulos: list[str], minimo: float) -> set[str]:
+    """Nombres propios concretos que comparten al menos `minimo` de los titulares."""
+    cuenta = Counter()
+    for t in titulos:
+        nombres = {sin_tildes(w.lower()) for w in re.findall(r"\b[A-ZÁÉÍÓÚÑ][\wáéíóúñü]{3,}", t)}
+        cuenta.update(n for n in nombres if n not in GENERICOS and n not in VACIAS)
+    return {w for w, n in cuenta.items() if n >= max(2, minimo * len(titulos))}
+
+
+def refinar_grupos(etiquetas, matriz, parecido, textos) -> np.ndarray:
+    """Segunda pasada: parte los grupos flojos sin un nombre común y une los que se partieron."""
+    from sklearn.cluster import AgglomerativeClustering
+
+    grupos = defaultdict(list)
+    for i, g in enumerate(etiquetas):
+        grupos[int(g)].append(i)
+    titulos = [t.split(". ")[0] for t in textos]
+
+    # 1. partir: grupos de 4 o más, poco parecidos entre sí y sin ningún nombre concreto en común
+    nuevos = []
+    for indices in grupos.values():
+        n = len(indices)
+        if n >= 4:
+            sub = parecido[np.ix_(indices, indices)]
+            cohesion = (sub.sum() - n) / (n * n - n)
+            if cohesion < 0.51 and not anclas([titulos[i] for i in indices], 0.5):
+                partes = AgglomerativeClustering(n_clusters=None, metric="precomputed", linkage="average",
+                                                 distance_threshold=0.42).fit_predict(np.clip(1 - sub, 0, 2))
+                trozos = defaultdict(list)
+                for j, l in enumerate(partes):
+                    trozos[int(l)].append(indices[j])
+                nuevos.extend(trozos.values())
+                continue
+        nuevos.append(indices)
+
+    # 2. unir: grupos muy parecidos que comparten dos o más nombres concretos
+    centros = np.array([matriz[g].mean(axis=0) for g in nuevos])
+    centros /= np.linalg.norm(centros, axis=1, keepdims=True) + 1e-9
+    firmas = [anclas([titulos[i] for i in g], 0.4) for g in nuevos]
+    padre = list(range(len(nuevos)))
+
+    def raiz(k):
+        while padre[k] != k:
+            padre[k] = padre[padre[k]]
+            k = padre[k]
+        return k
+
+    tam = [len(g) for g in nuevos]
+    cercania = centros @ centros.T
+    pares = [(cercania[a, b], a, b) for a in range(len(nuevos)) for b in range(a + 1, len(nuevos))
+             if cercania[a, b] >= 0.74 and len(firmas[a] & firmas[b]) >= 2]
+    for _, a, b in sorted(pares, reverse=True):
+        ra, rb = raiz(a), raiz(b)
+        if ra != rb and tam[ra] + tam[rb] <= 25:
+            padre[rb] = ra
+            tam[ra] += tam[rb]
+
+    resultado = np.zeros(len(etiquetas), dtype=int)
+    for k, g in enumerate(nuevos):
+        for i in g:
+            resultado[i] = raiz(k)
+    return resultado
 
 
 def completar_temas(articulos: list[dict], matriz: np.ndarray) -> None:
@@ -505,7 +578,7 @@ def tramo_de(escala: float, tramos: list[dict]) -> str:
     return tramos[-1]["id"]
 
 
-def construir_historias(articulos, matriz, etiquetas, medios, tramos):
+def construir_historias(articulos, matriz, etiquetas, medios, tramos, descartados=None, matriz_descartados=None):
     grupos = defaultdict(list)
     for i, g in enumerate(etiquetas):
         grupos[int(g)].append(i)
@@ -515,8 +588,11 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
 
     izquierda_idx = [i for i, a in enumerate(articulos) if escala(a["medio"]) is not None and escala(a["medio"]) < 5]
     derecha_idx = [i for i, a in enumerate(articulos) if escala(a["medio"]) is not None and escala(a["medio"]) > 6]
-    izquierda_total = sum(1 for m in medios if escala(m) is not None and escala(m) < 5)
-    derecha_total = sum(1 for m in medios if escala(m) is not None and escala(m) > 6)
+    def del_cis(m):  # los de posición estimada no cuentan para los puntos ciegos
+        return escala(m) is not None and not medios[m].get("estimada")
+
+    izquierda_total = sum(1 for m in medios if del_cis(m) and escala(m) < 5)
+    derecha_total = sum(1 for m in medios if del_cis(m) and escala(m) > 6)
     historias = []
     for indices in grupos.values():
         arts = [articulos[i] for i in indices]
@@ -530,8 +606,8 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
 
         medios_en = sorted({a["medio"] for a in arts if escala(a["medio"]) is not None}, key=escala)
         cobertura = Counter(tramo_de(medios[m]["escala"], tramos) for m in medios_en)
-        izq = sum(1 for m in medios_en if medios[m]["escala"] < 5)
-        der = sum(1 for m in medios_en if medios[m]["escala"] > 6)
+        izq = sum(1 for m in medios_en if del_cis(m) and medios[m]["escala"] < 5)
+        der = sum(1 for m in medios_en if del_cis(m) and medios[m]["escala"] > 6)
         temas = Counter()
         for a in arts:
             temas[a["tema"]] += 2 if a.get("tema_regla") else 1
@@ -553,14 +629,20 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
             elif (der >= 3 and izq == 0) or (der >= 5 and izq <= 1):
                 punto_ciego = "izquierda"    # la izquierda apenas lo cuenta
         if punto_ciego:
-            # ¿El lado ausente lo ha contado en otra agrupación? (la agrupación a veces parte una noticia en dos)
+            # ¿El lado ausente lo ha contado en otra agrupación, o en una sección que descartamos
+            # (deportes, opinión...)? Entonces no es que lo calle.
+            c = centro / (np.linalg.norm(centro) + 1e-9)
             lado = derecha_idx if punto_ciego == "derecha" else izquierda_idx
-            fuera = [j for j in lado if j not in set(indices)]
-            if fuera:
-                c = centro / (np.linalg.norm(centro) + 1e-9)
-                parecido = float((matriz[fuera] @ c).max())
-                if parecido >= PARECIDO_LADO_AUSENTE:
-                    punto_ciego = None
+            dentro = set(indices)
+            fuera = [j for j in lado if j not in dentro]
+            parecido = float((matriz[fuera] @ c).max()) if fuera else 0.0
+            if descartados and matriz_descartados is not None and len(matriz_descartados):
+                del_lado = [k for k, a in enumerate(descartados) if escala(a["medio"]) is not None and
+                            (escala(a["medio"]) > 6 if punto_ciego == "derecha" else escala(a["medio"]) < 5)]
+                if del_lado:
+                    parecido = max(parecido, float((matriz_descartados[del_lado] @ c).max()))
+            if parecido >= PARECIDO_LADO_AUSENTE:
+                punto_ciego = None
         fechas = sorted(a["fecha"] for a in arts)
         historias.append({
             "id": ident(min(a["enlace"] for a in arts)),
@@ -585,6 +667,56 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
         })
     historias.sort(key=lambda h: (h["n_medios"] >= 2, h["ultima"]), reverse=True)
     return historias, izquierda_total, derecha_total
+
+
+# --------------------------------------------------------------------------
+# Enlaces de Google News → enlace directo al medio
+# --------------------------------------------------------------------------
+
+MAX_RESOLVER = int(os.environ.get("PANORAMA_MAX_RESOLVER", "150"))  # enlaces nuevos de Google News por pasada (~1,5 s cada uno)
+
+
+def resolver_google(articulos: list[dict], cache: dict[str, str]) -> tuple[list[dict], dict]:
+    """Cambia los enlaces de Google News por el del medio (con caché entre pasadas).
+
+    Con el enlace real se ven también las secciones (opinión, deportes...) de esos medios.
+    """
+    pendientes = [a for a in articulos if a.get("gn") and "news.google.com" in a["enlace"]]
+    for a in pendientes:
+        if a["gn"] in cache:
+            a["enlace"] = cache[a["gn"]]
+    nuevos = [a for a in pendientes if "news.google.com" in a["enlace"]]
+    nuevos.sort(key=lambda a: a["fecha"], reverse=True)
+    resueltos = fallidos = 0
+    if nuevos:
+        try:
+            from googlenewsdecoder import gnewsdecoder
+        except ImportError:
+            gnewsdecoder = None
+        for a in nuevos[:MAX_RESOLVER] if gnewsdecoder else []:
+            try:
+                r = gnewsdecoder(a["gn"], interval=1)
+                if r.get("status") is not False and r.get("decoded_url", "").startswith("http"):
+                    a["enlace"] = r["decoded_url"]
+                    resueltos += 1
+                else:
+                    fallidos += 1
+            except Exception:  # noqa: BLE001 - si Google corta, seguimos con el enlace de Google
+                fallidos += 1
+            if fallidos >= 8 and resueltos == 0:
+                break  # Google nos está bloqueando: lo intentamos en la próxima pasada
+    # con el enlace real, volvemos a mirar la sección
+    quedan = []
+    for a in articulos:
+        if a.get("gn") and "news.google.com" not in a["enlace"]:
+            reglas = clasificar_por_reglas(a["enlace"], [], a["titulo"])
+            if reglas["excluir"]:
+                continue
+            a["tema_regla"] = a.get("tema_regla") or reglas["tema"]
+        quedan.append(a)
+    sin_resolver = sum(1 for a in quedan if "news.google.com" in a["enlace"])
+    return quedan, {"resueltos_ahora": resueltos, "fallidos": fallidos, "sin_resolver": sin_resolver,
+                    "de_cache": len(pendientes) - len(nuevos)}
 
 
 # --------------------------------------------------------------------------
@@ -652,10 +784,14 @@ def main() -> int:
 
     limite = AHORA - timedelta(hours=VENTANA_HORAS)
     avisados, resumen_avisos = enlaces_avisados()
-    todos = deduplicar(nuevos + cargar_anteriores())
+    anteriores = cargar_anteriores()
+    cache_gn = {a["gn"]: a["enlace"] for a in anteriores if a.get("gn") and "news.google.com" not in a["enlace"]}
+    todos = deduplicar(nuevos + anteriores)
+    todos = [a for a in todos if a["medio"] in medios and datetime.fromisoformat(a["fecha"]) >= limite]
+    todos, resumen_google = resolver_google(todos, cache_gn)
+    todos = deduplicar(todos)  # con los enlaces reales pueden aparecer duplicados del RSS
     if avisados:
         todos = [a for a in todos if a["enlace"] not in avisados]
-    todos = [a for a in todos if a["medio"] in medios and datetime.fromisoformat(a["fecha"]) >= limite]
     # fechas futuras (zonas horarias mal puestas en algún RSS)
     for a in todos:
         if datetime.fromisoformat(a["fecha"]) > AHORA + timedelta(minutes=30):
@@ -670,17 +806,21 @@ def main() -> int:
     completar_temas(todos, matriz)
     verificadores = {m["id"] for m in fuentes if m.get("verificador")}
     quedan, descartes, lista_descartes = filtrar_blandas(todos, matriz, verificadores)
+    fuera = sorted(set(range(len(todos))) - set(quedan))
+    descartados, matriz_descartados = [todos[i] for i in fuera], matriz[fuera]
     todos = [todos[i] for i in quedan]
     textos = [textos[i] for i in quedan]
     matriz = matriz[quedan]
     etiquetas = agrupar(matriz, textos)
-    historias, izq_total, der_total = construir_historias(todos, matriz, etiquetas, medios, tramos)
+    historias, izq_total, der_total = construir_historias(todos, matriz, etiquetas, medios, tramos,
+                                                          descartados, matriz_descartados)
 
     salida = {
         "generado": AHORA.isoformat(timespec="minutes"),
         "escala": config["escala"],
         "temas": TEMAS,
         "medios": {m["id"]: {"nombre": m["nombre"], "escala": m["escala"], "origen": m.get("origen", ""),
+                             "estimada": bool(m.get("estimada")),
                              "tramo": tramo_de(m["escala"], tramos) if m["escala"] is not None else "verificador"}
                    for m in fuentes},
         "lados": {"izquierda": izq_total, "derecha": der_total},
@@ -693,6 +833,7 @@ def main() -> int:
                                   "varios_medios": sum(1 for h in historias if h["n_medios"] >= 2),
                                   "descartados": dict(descartes),
                                   "avisos": resumen_avisos,
+                                  "google_news": resumen_google,
                                   "lista_descartados": [d for d in lista_descartes if d["motivo"] != "seccion"][:400],
                                   "medios": estados}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(todos)} artículos, {len(historias)} historias "

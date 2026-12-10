@@ -125,3 +125,15 @@ grant execute on function pan_suscriptores(text) to anon, authenticated;
 grant execute on function pan_avisos_recientes(text, int) to anon, authenticated;
 
 select clave as "clave del boletín (guárdala como PANORAMA_CLAVE en GitHub)" from pan_config;
+
+-- Borra todo lo de un código: el perfil (votos, correo) y su rastro en los avisos
+create or replace function pan_borrar_perfil(p_codigo text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if p_codigo is null or length(p_codigo) not between 20 and 64 then
+    raise exception 'código no válido';
+  end if;
+  delete from pan_perfiles where codigo = p_codigo;
+  update pan_avisos set codigo = null where codigo = p_codigo;
+end $$;
+grant execute on function pan_borrar_perfil(text) to anon, authenticated;

@@ -18,15 +18,22 @@ Los votos y el perfil se guardan **solo en el navegador** de cada persona. No ha
 La posición de cada medio es la media que le da la ciudadanía en el
 [CIS, estudio 3511 (mayo de 2025)](https://www.cis.es/documents/d/cis/es3511marMT_a), preguntas 22 a 24:
 «en una escala del 1 (lo más a la izquierda) al 10 (lo más a la derecha), ¿dónde colocaría a…?».
-Solo se incluyen medios que aparecen en ese estudio. Tramos: izquierda < 4, centroizquierda 4–4,99,
-centro 5–6, centroderecha 6–7, derecha > 7. Datos y fuente de cada medio en `recolector/medios.json`.
+Tramos: izquierda < 4, centroizquierda 4–4,99, centro 5–6, centroderecha 6–7, derecha > 7.
+
+Cuatro medios no salen en el CIS (Europa Press, El Español, El Debate y Libertad Digital). Su posición es
+**orientativa**: la puntuación de Media Bias/Fact Check (de -10 a +10) pasada a la escala del CIS con una recta
+ajustada a los 7 medios que tienen las dos notas (CIS ≈ 5,67 + 0,283 × MBFC; correlación 0,92, error típico
+±0,65). En la web salen como punto hueco y con «≈», y no cuentan para los puntos ciegos. infoLibre, El Salto,
+HuffPost o The Objective no están ni en el CIS ni en MBFC, así que no tienen posición. Datos y fuente de cada
+medio en `recolector/medios.json`.
 
 ## Cómo funciona
 
 ```
 GitHub Action (cada hora) → recolector/recolectar.py
-   RSS de cada medio (o Google News si el medio no tiene RSS)
-   → agrupa titulares de la misma noticia (embeddings multilingües + palabras en común)
+   RSS de cada medio (o Google News si el medio no tiene RSS; sus enlaces se cambian por el directo al medio)
+   → agrupa titulares de la misma noticia (embeddings multilingües + palabras en común) y hace una
+     segunda pasada: parte los grupos flojos sin un nombre común y une los que se habían partido
    → descarta opinión, ocio, deportes y piezas de consejos o compras: por sección de la URL, por
      expresiones del titular y con un clasificador que se entrena en cada pasada con los artículos
      de sección clara y se aplica a los que no la tienen (los de Google News, por ejemplo)
@@ -76,6 +83,7 @@ Vista previa del correo sin enviar nada: `python recolector/correo.py --prueba v
 
 - Síntesis de cada noticia con todos los puntos de vista y sus fuentes, hecha con un modelo local.
 - Ajustar la agrupación con los avisos del grupo.
+- Buscar una fuente para situar infoLibre, El Salto, HuffPost o The Objective.
 
 ---
 

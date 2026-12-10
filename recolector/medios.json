@@ -5,36 +5,88 @@
     "enlace": "https://www.cis.es/documents/d/cis/es3511marMT_a",
     "nota": "Es la posición media que la ciudadanía atribuye a cada medio, no una valoración propia de la app. Muestra de 15.017 entrevistas.",
     "tramos": [
-      {"id": "izq", "nombre": "Izquierda", "hasta": 3.99},
-      {"id": "cizq", "nombre": "Centroizquierda", "hasta": 4.99},
-      {"id": "centro", "nombre": "Centro", "hasta": 6.0},
-      {"id": "cder", "nombre": "Centroderecha", "hasta": 7.0},
-      {"id": "der", "nombre": "Derecha", "hasta": 10}
-    ]
+      {
+        "id": "izq",
+        "nombre": "Izquierda",
+        "hasta": 3.99
+      },
+      {
+        "id": "cizq",
+        "nombre": "Centroizquierda",
+        "hasta": 4.99
+      },
+      {
+        "id": "centro",
+        "nombre": "Centro",
+        "hasta": 6.0
+      },
+      {
+        "id": "cder",
+        "nombre": "Centroderecha",
+        "hasta": 7.0
+      },
+      {
+        "id": "der",
+        "nombre": "Derecha",
+        "hasta": 10
+      }
+    ],
+    "nota_estimadas": "Los medios marcados como «estimada» no salen en el estudio del CIS. Su posición se calcula con la puntuación de Media Bias/Fact Check (de -10 a +10), pasada a la escala del CIS con una recta ajustada a los 7 medios que tienen las dos notas: CIS ≈ 5,67 + 0,283 × MBFC. Es orientativa. No cuentan para los puntos ciegos."
   },
   "medios": [
     {
-      "id": "publico", "nombre": "Público", "escala": 3.86, "origen": "Público.es (P22)",
+      "id": "publico",
+      "nombre": "Público",
+      "escala": 3.86,
+      "origen": "Público.es (P22)",
       "google_news": "site:publico.es"
     },
     {
-      "id": "rtve", "nombre": "RTVE", "escala": 4.13, "origen": "Canal 24 horas (P23); TVE1 3,96 y RNE 4,29",
-      "feeds": ["https://api2.rtve.es/rss/temas_noticias.xml"]
+      "id": "lasexta",
+      "nombre": "laSexta",
+      "escala": 4.0,
+      "origen": "La Sexta (P23)",
+      "feeds": [
+        "https://www.lasexta.com/rss/351410.xml",
+        "https://www.lasexta.com/rss/351711.xml"
+      ],
+      "google_news": "site:lasexta.com/noticias",
+      "google_news_siempre": true
     },
     {
-      "id": "lasexta", "nombre": "laSexta", "escala": 4.00, "origen": "La Sexta (P23)",
-      "feeds": ["https://www.lasexta.com/rss/351410.xml"]
+      "id": "ser",
+      "nombre": "Cadena SER",
+      "escala": 4.02,
+      "origen": "Cadena SER (P24)",
+      "feeds": [
+        "https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml"
+      ]
     },
     {
-      "id": "ser", "nombre": "Cadena SER", "escala": 4.02, "origen": "Cadena SER (P24)",
-      "feeds": ["https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml"]
+      "id": "rtve",
+      "nombre": "RTVE",
+      "escala": 4.13,
+      "origen": "Canal 24 horas (P23); TVE1 3,96 y RNE 4,29",
+      "feeds": [
+        "https://api2.rtve.es/rss/temas_noticias.xml"
+      ],
+      "google_news": "site:rtve.es/noticias",
+      "google_news_siempre": true
     },
     {
-      "id": "elpais", "nombre": "El País", "escala": 4.22, "origen": "El País (P22)",
-      "feeds": ["https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"]
+      "id": "elpais",
+      "nombre": "El País",
+      "escala": 4.22,
+      "origen": "El País (P22)",
+      "feeds": [
+        "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"
+      ]
     },
     {
-      "id": "elperiodico", "nombre": "El Periódico", "escala": 4.29, "origen": "El Periódico de Cataluña (P22)",
+      "id": "elperiodico",
+      "nombre": "El Periódico",
+      "escala": 4.29,
+      "origen": "El Periódico de Cataluña (P22)",
       "feeds": [
         "https://www.elperiodico.com/es/rss/politica/rss.xml",
         "https://www.elperiodico.com/es/rss/internacional/rss.xml",
@@ -43,23 +95,56 @@
       ]
     },
     {
-      "id": "eldiario", "nombre": "elDiario.es", "escala": 4.60, "origen": "El Diario.es (P22)",
-      "feeds": ["https://www.eldiario.es/rss/"]
+      "id": "eldiario",
+      "nombre": "elDiario.es",
+      "escala": 4.6,
+      "origen": "El Diario.es (P22)",
+      "feeds": [
+        "https://www.eldiario.es/rss/"
+      ]
     },
     {
-      "id": "20minutos", "nombre": "20minutos", "escala": 5.04, "origen": "20 Minutos (P22)",
-      "feeds": ["https://www.20minutos.es/rss/"]
+      "id": "20minutos",
+      "nombre": "20minutos",
+      "escala": 5.04,
+      "origen": "20 Minutos (P22)",
+      "feeds": [
+        "https://www.20minutos.es/rss/"
+      ]
     },
     {
-      "id": "lavanguardia", "nombre": "La Vanguardia", "escala": 5.38, "origen": "La Vanguardia (P22)",
-      "feeds": ["https://www.lavanguardia.com/rss/home.xml"]
+      "id": "lavanguardia",
+      "nombre": "La Vanguardia",
+      "escala": 5.38,
+      "origen": "La Vanguardia (P22)",
+      "feeds": [
+        "https://www.lavanguardia.com/rss/home.xml"
+      ]
     },
     {
-      "id": "telecinco", "nombre": "Informativos Telecinco", "escala": 5.73, "origen": "Telecinco (P23)",
+      "id": "europapress",
+      "nombre": "Europa Press",
+      "escala": 5.47,
+      "estimada": true,
+      "origen": "Estimada: Media Bias/Fact Check «Least biased» (-0,7), calibrada con los 7 medios que tienen nota en el CIS y en MBFC (correlación 0,92; error típico ±0,65)",
+      "feeds": [
+        "https://www.europapress.es/rss/rss.aspx"
+      ],
+      "google_news": "site:europapress.es",
+      "google_news_siempre": true
+    },
+    {
+      "id": "telecinco",
+      "nombre": "Informativos Telecinco",
+      "escala": 5.73,
+      "origen": "Telecinco (P23)",
       "google_news": "site:telecinco.es/noticias"
     },
     {
-      "id": "elconfidencial", "nombre": "El Confidencial", "escala": 5.89, "origen": "El Confidencial.com (P22)",
+      "id": "elconfidencial",
+      "nombre": "El Confidencial",
+      "escala": 5.89,
+      "origen": "El Confidencial.com (P22)",
       "feeds": [
         "https://rss.elconfidencial.com/espana/",
         "https://rss.elconfidencial.com/mundo/",
@@ -68,15 +153,29 @@
       ]
     },
     {
-      "id": "ondacero", "nombre": "Onda Cero", "escala": 6.00, "origen": "Onda Cero (P24)",
-      "feeds": ["https://www.ondacero.es/rss/8145.xml"]
+      "id": "ondacero",
+      "nombre": "Onda Cero",
+      "escala": 6.0,
+      "origen": "Onda Cero (P24)",
+      "feeds": [
+        "https://www.ondacero.es/rss/8286.xml",
+        "https://www.ondacero.es/rss/8145.xml"
+      ]
     },
     {
-      "id": "antena3", "nombre": "Antena 3 Noticias", "escala": 6.37, "origen": "Antena 3 (P23)",
-      "feeds": ["https://www.antena3.com/noticias/rss/4013050.xml"]
+      "id": "antena3",
+      "nombre": "Antena 3 Noticias",
+      "escala": 6.37,
+      "origen": "Antena 3 (P23)",
+      "feeds": [
+        "https://www.antena3.com/noticias/rss/4013050.xml"
+      ]
     },
     {
-      "id": "elmundo", "nombre": "El Mundo", "escala": 6.83, "origen": "El Mundo (P22)",
+      "id": "elmundo",
+      "nombre": "El Mundo",
+      "escala": 6.83,
+      "origen": "El Mundo (P22)",
       "feeds": [
         "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
         "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
@@ -85,16 +184,42 @@
       ]
     },
     {
-      "id": "larazon", "nombre": "La Razón", "escala": 7.28, "origen": "La Razón (P22)",
-      "feeds": ["https://www.larazon.es/rss/portada.xml"],
+      "id": "elespanol",
+      "nombre": "El Español",
+      "escala": 6.94,
+      "estimada": true,
+      "origen": "Estimada: Media Bias/Fact Check «Right-center» (4,5), calibrada con los 7 medios que tienen nota en el CIS y en MBFC (correlación 0,92; error típico ±0,65)",
+      "feeds": [
+        "https://www.elespanol.com/rss/"
+      ]
+    },
+    {
+      "id": "larazon",
+      "nombre": "La Razón",
+      "escala": 7.28,
+      "origen": "La Razón (P22)",
+      "feeds": [
+        "https://www.larazon.es/rss/portada.xml"
+      ],
       "google_news": "site:larazon.es"
     },
     {
-      "id": "okdiario", "nombre": "OKdiario", "escala": 7.31, "origen": "OK Diario.es (P22)",
-      "feeds": ["https://okdiario.com/feed"]
+      "id": "okdiario",
+      "nombre": "OKdiario",
+      "escala": 7.31,
+      "origen": "OK Diario.es (P22)",
+      "feeds": [
+        "https://okdiario.com/feed",
+        "https://okdiario.com/espana/feed",
+        "https://okdiario.com/internacional/feed",
+        "https://okdiario.com/economia/feed"
+      ]
     },
     {
-      "id": "abc", "nombre": "ABC", "escala": 7.43, "origen": "ABC (P22)",
+      "id": "abc",
+      "nombre": "ABC",
+      "escala": 7.43,
+      "origen": "ABC (P22)",
       "feeds": [
         "https://www.abc.es/rss/2.0/portada/",
         "https://www.abc.es/rss/2.0/espana/",
@@ -103,14 +228,58 @@
       ]
     },
     {
-      "id": "cope", "nombre": "COPE", "escala": 7.67, "origen": "Cadena COPE (P24)",
-      "feeds": ["https://www.cope.es/api/es/news/rss.xml"],
-      "google_news": "site:cope.es", "google_news_siempre": true
+      "id": "eldebate",
+      "nombre": "El Debate",
+      "escala": 7.53,
+      "estimada": true,
+      "origen": "Estimada: Media Bias/Fact Check «Right» (6,6), calibrada con los 7 medios que tienen nota en el CIS y en MBFC (correlación 0,92; error típico ±0,65)",
+      "feeds": [
+        "https://www.eldebate.com/rss/home.xml"
+      ]
+    },
+    {
+      "id": "libertaddigital",
+      "nombre": "Libertad Digital",
+      "escala": 7.53,
+      "estimada": true,
+      "origen": "Estimada: Media Bias/Fact Check «Right» (6,6), calibrada con los 7 medios que tienen nota en el CIS y en MBFC (correlación 0,92; error típico ±0,65)",
+      "feeds": [
+        "https://feeds2.feedburner.com/libertaddigital/portada"
+      ]
+    },
+    {
+      "id": "cope",
+      "nombre": "COPE",
+      "escala": 7.67,
+      "origen": "Cadena COPE (P24)",
+      "feeds": [
+        "https://www.cope.es/rss/actualidad.xml",
+        "https://www.cope.es/api/es/actualidad/news/rss.xml"
+      ],
+      "google_news": "site:cope.es"
     }
   ],
   "verificadores": [
-    {"id": "maldita", "nombre": "Maldita.es", "feeds": ["https://maldita.es/feed/"]},
-    {"id": "newtral", "nombre": "Newtral", "feeds": ["https://www.newtral.es/feed/"]},
-    {"id": "efeverifica", "nombre": "EFE Verifica", "feeds": ["https://verifica.efe.com/feed/"]}
+    {
+      "id": "maldita",
+      "nombre": "Maldita.es",
+      "feeds": [
+        "https://maldita.es/feed/"
+      ]
+    },
+    {
+      "id": "newtral",
+      "nombre": "Newtral",
+      "feeds": [
+        "https://www.newtral.es/feed/"
+      ]
+    },
+    {
+      "id": "efeverifica",
+      "nombre": "EFE Verifica",
+      "feeds": [
+        "https://verifica.efe.com/feed/"
+      ]
+    }
   ]
 }

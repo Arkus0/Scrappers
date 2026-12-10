@@ -191,3 +191,10 @@ table.medios td:last-child { text-align: right; font-variant-numeric: tabular-nu
 .aviso-flotante { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
   background: var(--tinta); color: var(--fondo); padding: 10px 16px; border-radius: 999px; font-size: 14px; box-shadow: var(--sombra); max-width: 90%; text-align: center; }
 .aviso-flotante[hidden] { display: none; }
+
+/* Medios con posición estimada (no salen en el CIS): punto hueco */
+.punto-medio.estimada, .punto.estimada { background: var(--papel) !important; border-style: solid; }
+.franja .punto-medio.estimada { border-width: 2.5px; }
+.punto.estimada { border-width: 2px; width: 9px; height: 9px; }
+.estimada.p-izq { border-color: var(--izq); } .estimada.p-cizq { border-color: var(--cizq); } .estimada.p-centro { border-color: var(--centro); }
+.estimada.p-cder { border-color: var(--cder); } .estimada.p-der { border-color: var(--der); }
