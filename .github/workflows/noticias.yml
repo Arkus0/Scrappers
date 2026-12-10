@@ -5,7 +5,7 @@ name: Recoger noticias
 
 on:
   schedule:
-    - cron: "17,47 * * * *"  # dos veces por hora: GitHub a veces retrasa o se salta ejecuciones programadas
+    - cron: "13,43 * * * *"  # dos veces por hora: GitHub a veces retrasa o se salta ejecuciones programadas
   workflow_dispatch:
   push:
     branches: [main]
