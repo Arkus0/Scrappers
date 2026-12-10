@@ -50,6 +50,8 @@ jobs:
           fi
 
       - name: Recoger y agrupar
+        env:
+          PANORAMA_CLAVE: ${{ secrets.PANORAMA_CLAVE }}
         run: python recolector/recolectar.py
 
       - name: Publicar en la rama datos

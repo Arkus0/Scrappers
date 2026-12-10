@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -587,6 +588,49 @@ def construir_historias(articulos, matriz, etiquetas, medios, tramos):
 
 
 # --------------------------------------------------------------------------
+# Avisos del grupo (Supabase)
+# --------------------------------------------------------------------------
+
+SB = "https://jpuzbsffkxmlhkjrsrkj.supabase.co"
+SB_KEY = ("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpwdXpic2Zma3htbGhranJzcmtqIiwicm9sZSI6"
+          "ImFub24iLCJpYXQiOjE3OTI5MjEyNjAsImV4cCI6MjEwODQ5NzI2MH0.3ze0FCX_rFgaDUlWovZW73BKXSPi65Ix219gIzyr5HE")
+AVISOS_PARA_QUITAR = 2   # personas distintas que tienen que marcar una noticia como «no es noticia»
+
+
+def enlaces_avisados() -> tuple[set[str], dict]:
+    """Enlaces que el grupo ha marcado como opinión o no-noticia, y un resumen de avisos."""
+    clave = os.environ.get("PANORAMA_CLAVE")
+    if not clave:
+        return set(), {"activado": False}
+    try:
+        peticion = urllib.request.Request(
+            f"{SB}/rest/v1/rpc/pan_avisos_recientes", method="POST",
+            data=json.dumps({"p_clave": clave, "p_horas": 168}).encode(),
+            headers={"apikey": SB_KEY, "Authorization": f"Bearer {SB_KEY}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(peticion, timeout=30) as r:
+            avisos = json.loads(r.read().decode() or "[]")
+    except Exception as error:  # noqa: BLE001
+        return set(), {"activado": True, "error": f"{type(error).__name__}: {error}"[:120]}
+    por_tipo = Counter(a["tipo"] for a in avisos)
+    quienes = defaultdict(set)
+    for a in avisos:
+        if a["tipo"] == "no_noticia":
+            quienes[a["historia"]].add(a.get("codigo") or f"anon-{a['id']}")
+    marcadas = {h for h, q in quienes.items() if len(q) >= AVISOS_PARA_QUITAR}
+    enlaces = set()
+    if marcadas and SALIDA.exists():
+        try:
+            previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+            for h in previo.get("historias", []):
+                if h["id"] in marcadas:
+                    enlaces.update(a["enlace"] for a in h["articulos"])
+        except (json.JSONDecodeError, KeyError):
+            pass
+    return enlaces, {"activado": True, "avisos_7_dias": dict(por_tipo), "noticias_quitadas": len(marcadas),
+                     "articulos_quitados": len(enlaces)}
+
+
+# --------------------------------------------------------------------------
 
 def main() -> int:
     config = json.loads(MEDIOS.read_text(encoding="utf-8"))
@@ -607,7 +651,10 @@ def main() -> int:
         estados.append(estado)
 
     limite = AHORA - timedelta(hours=VENTANA_HORAS)
+    avisados, resumen_avisos = enlaces_avisados()
     todos = deduplicar(nuevos + cargar_anteriores())
+    if avisados:
+        todos = [a for a in todos if a["enlace"] not in avisados]
     todos = [a for a in todos if a["medio"] in medios and datetime.fromisoformat(a["fecha"]) >= limite]
     # fechas futuras (zonas horarias mal puestas en algún RSS)
     for a in todos:
@@ -645,6 +692,7 @@ def main() -> int:
                                   "historias": len(historias),
                                   "varios_medios": sum(1 for h in historias if h["n_medios"] >= 2),
                                   "descartados": dict(descartes),
+                                  "avisos": resumen_avisos,
                                   "lista_descartados": [d for d in lista_descartes if d["motivo"] != "seccion"][:400],
                                   "medios": estados}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(todos)} artículos, {len(historias)} historias "

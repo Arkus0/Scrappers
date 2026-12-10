@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Panorama · la misma noticia, todos los medios</title>
-  <meta name="description" content="Agregador de noticias que muestra cómo cuenta cada medio la misma noticia, según su posición ideológica percibida (CIS).">
+  <meta name="description" content="La misma noticia contada por 18 medios, de izquierda a derecha según cómo los ve la ciudadanía (CIS).">
   <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
@@ -18,10 +18,11 @@
   <header class="cabecera">
     <div class="marca">
       <span class="logo" aria-hidden="true"></span>
-      <div>
+      <div class="marca-texto">
         <h1>Panorama</h1>
         <p class="sub" id="actualizado">Cargando noticias…</p>
       </div>
+      <button class="ayuda" data-accion="intro" aria-label="Cómo funciona">?</button>
     </div>
   </header>
 
@@ -30,9 +31,9 @@
   <main id="vista" tabindex="-1"></main>
 
   <nav class="pestanas" aria-label="Secciones">
-    <button data-vista="parati" class="activa"><span class="ico">◧</span>Para ti</button>
-    <button data-vista="ciegos"><span class="ico">◐</span>Puntos ciegos</button>
-    <button data-vista="mirada"><span class="ico">⇄</span>Otra mirada</button>
+    <button data-vista="portada" class="activa"><span class="ico">◧</span>Portada</button>
+    <button data-vista="calla"><span class="ico">◐</span>Lo que calla</button>
+    <button data-vista="otro"><span class="ico">⇄</span>El otro lado</button>
     <button data-vista="perfil"><span class="ico">◎</span>Mi perfil</button>
   </nav>
 
@@ -43,6 +44,9 @@
       <div id="hoja-contenido"></div>
     </article>
   </div>
+
+  <div class="capa" id="capa" hidden></div>
+  <div class="aviso-flotante" id="toast" role="status" hidden></div>
 
   <script src="app.js"></script>
 </body>

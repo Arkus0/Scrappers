@@ -1,0 +1,38 @@
+name: Correo de la mañana
+
+# Cada día hacia las 7:15 (hora de Madrid en invierno; 8:15 en verano) manda el correo a los suscriptores.
+# Necesita tres secretos del repositorio: PANORAMA_CLAVE, SMTP_USUARIO y SMTP_CLAVE.
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: correo
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Noticias de la última pasada
+        run: |
+          mkdir -p data
+          git fetch --depth 1 origin datos
+          git show origin/datos:noticias.json > data/noticias.json
+
+      - name: Enviar
+        env:
+          PANORAMA_CLAVE: ${{ secrets.PANORAMA_CLAVE }}
+          SMTP_USUARIO: ${{ secrets.SMTP_USUARIO }}
+          SMTP_CLAVE: ${{ secrets.SMTP_CLAVE }}
+          PANORAMA_URL: ${{ vars.PANORAMA_URL }}
+        run: python recolector/correo.py

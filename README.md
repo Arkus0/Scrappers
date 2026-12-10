@@ -50,11 +50,32 @@ python -m http.server 8000                         # y abre:
 
 `estado.json` (en la rama `datos`) dice qué feeds han fallado en la última pasada y qué titulares se han descartado y por qué.
 
+## Perfil, avisos y correo (Supabase)
+
+Las funciones están en `supabase/esquema.sql` (ya aplicado en el proyecto «176-29n»). Nadie lee las
+tablas directamente: la web usa funciones con un código personal aleatorio por persona.
+
+- **Perfil en varios dispositivos**: cada navegador genera un código; los votos se suben con él y se
+  recuperan con el enlace `?perfil=CÓDIGO`.
+- **Avisos del grupo**: «¿Algo raro? Avisar de un fallo» en cada noticia. Si dos personas marcan una
+  noticia como «no es noticia», el recolector la quita en la siguiente pasada.
+- **Correo de la mañana** (`recolector/correo.py`, workflow `correo.yml`, hacia las 7:15).
+
+Secretos que hay que crear en GitHub (Settings → Secrets and variables → Actions):
+
+| Secreto | Qué es |
+|---|---|
+| `PANORAMA_CLAVE` | `select clave from pan_config;` en Supabase |
+| `SMTP_USUARIO` | la cuenta de Gmail que envía |
+| `SMTP_CLAVE` | una contraseña de aplicación de esa cuenta |
+
+Y, si cambia la dirección de la web, la variable `PANORAMA_URL` (pestaña *Variables*).
+Vista previa del correo sin enviar nada: `python recolector/correo.py --prueba vista.html --perfil 4.5`.
+
 ## Próximos pasos
 
-- Correo de la mañana personalizado (necesita guardar suscripciones: Supabase + un servicio de envío).
 - Síntesis de cada noticia con todos los puntos de vista y sus fuentes, hecha con un modelo local.
-- Ajustar la agrupación con lo que digan los usuarios.
+- Ajustar la agrupación con los avisos del grupo.
 
 ---
 
