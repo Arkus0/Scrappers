@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panorama · la misma noticia, todos los medios</title>
+  <meta name="description" content="Agregador de noticias que muestra cómo cuenta cada medio la misma noticia, según su posición ideológica percibida (CIS).">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Panorama">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Panorama</h1>
+        <p class="sub" id="actualizado">Cargando noticias…</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="temas" id="temas" aria-label="Temas"></nav>
+
+  <main id="vista" tabindex="-1"></main>
+
+  <nav class="pestanas" aria-label="Secciones">
+    <button data-vista="parati" class="activa"><span class="ico">◧</span>Para ti</button>
+    <button data-vista="ciegos"><span class="ico">◐</span>Puntos ciegos</button>
+    <button data-vista="mirada"><span class="ico">⇄</span>Otra mirada</button>
+    <button data-vista="perfil"><span class="ico">◎</span>Mi perfil</button>
+  </nav>
+
+  <div class="hoja" id="hoja" hidden>
+    <div class="hoja-fondo" data-cerrar></div>
+    <article class="hoja-cuerpo" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo">
+      <button class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <div id="hoja-contenido"></div>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

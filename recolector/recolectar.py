@@ -1,0 +1,534 @@
+"""Recolector de noticias para «Panorama».
+
+Lee los RSS de los medios de medios.json, une la misma noticia contada por
+distintos medios, asigna tema y nivel de amarillismo y escribe
+data/noticias.json para la web. Pensado para ejecutarse cada hora en una
+GitHub Action, pero funciona igual en local:
+
+    pip install -r recolector/requirements.txt
+    python recolector/recolectar.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+import feedparser
+import numpy as np
+
+RAIZ = Path(__file__).resolve().parent.parent
+MEDIOS = RAIZ / "recolector" / "medios.json"
+SALIDA = RAIZ / "data" / "noticias.json"
+ESTADO = RAIZ / "data" / "estado.json"
+
+VENTANA_HORAS = 48          # cuánto tiempo se guardan los artículos
+UMBRAL_DISTANCIA = 0.55     # distancia máxima para unir titulares (ajustado con titulares reales, dic. 2026)
+PESO_PALABRAS = 0.30        # peso del parecido de palabras frente al de significado
+MIN_ARTICULOS_FEED = 10     # por debajo, se completa con Google News si el medio lo tiene
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+MODELO = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+AHORA = datetime.now(timezone.utc)
+
+# --------------------------------------------------------------------------
+# Temas
+# --------------------------------------------------------------------------
+
+TEMAS = {
+    "espana": "España",
+    "internacional": "Internacional",
+    "economia": "Economía",
+    "sociedad": "Sociedad",
+    "ciencia": "Ciencia, salud y tecnología",
+    "cultura": "Cultura",
+    "deportes": "Deportes",
+    "gente": "Gente y ocio",
+}
+
+# Primer o segundo tramo de la URL (o etiqueta del RSS) -> tema
+SECCIONES = {
+    "espana": "espana", "nacional": "espana", "politica": "espana", "elecciones": "espana",
+    "tribunales": "espana", "justicia": "espana", "casa-real": "espana", "elecciones-generales": "espana",
+    "internacional": "internacional", "mundo": "internacional", "america": "internacional",
+    "europa": "internacional", "us": "internacional", "mexico": "internacional", "latinoamerica": "internacional",
+    "economia": "economia", "mercados": "economia", "empresas": "economia", "vivienda": "economia",
+    "empleo": "economia", "lainformacion": "economia", "dinero": "economia", "finanzas": "economia",
+    "economia-y-negocios": "economia", "negocios": "economia", "inmobiliario": "economia",
+    "sociedad": "sociedad", "sucesos": "sociedad", "educacion": "sociedad", "vida": "sociedad",
+    "igualdad": "sociedad", "mujer": "sociedad", "clima-y-medio-ambiente": "ciencia",
+    "medio-ambiente": "ciencia", "clima": "ciencia", "religion": "sociedad", "consumo": "sociedad",
+    "ciencia": "ciencia", "salud": "ciencia", "tecnologia": "ciencia", "ciencia-y-salud": "ciencia",
+    "tecnologia-y-ciencia": "ciencia", "ciencia-tecnologia": "ciencia", "medicina": "ciencia",
+    "cultura": "cultura", "cine": "cultura", "cinemania": "cultura", "libros": "cultura",
+    "musica": "cultura", "babelia": "cultura", "arte": "cultura", "toros": "cultura", "series": "cultura",
+    "deportes": "deportes", "futbol": "deportes", "baloncesto": "deportes", "tenis": "deportes",
+    "motor": "deportes", "formula-1": "deportes", "motociclismo": "deportes", "ciclismo": "deportes",
+    "gente": "gente", "television": "gente", "icon": "gente", "estilo": "gente", "gastronomia": "gente",
+    "viajes": "gente", "comer": "gente", "magazine": "gente", "famosos": "gente", "corazon": "gente",
+    "loterias": "gente", "loteria": "gente", "horoscopo": "gente", "el-comidista": "gente",
+}
+
+OPINION = {"opinion", "opiniones", "editorial", "editoriales", "tribuna", "columnistas", "blogs",
+           "firmas", "cartas-al-director", "el-blog"}
+
+# Secciones que no queremos: compras, publicidad y noticias locales
+EXCLUIR = {
+    "escaparate", "comprar", "compras", "ofertas", "seleccion", "guia-de-compras", "branded",
+    "patrocinado", "publirreportaje", "participacion", "local", "farmacias", "loterias-y-sorteos",
+    "andalucia", "aragon", "asturias", "baleares", "canarias", "cantabria", "castillayleon",
+    "castilla-y-leon", "castillalamancha", "castilla-la-mancha", "cataluna", "catalunya",
+    "comunitat-valenciana", "comunidad-valenciana", "cmadrid", "madrid", "euskadi", "pais-vasco",
+    "extremadura", "galicia", "murcia", "region-de-murcia", "navarra", "la-rioja", "rioja", "ceuta",
+    "melilla", "barcelona", "valencia", "sevilla", "malaga", "bilbao", "zaragoza", "alicante",
+    "castellon", "girona", "tarragona", "lleida", "mallorca",
+}
+
+PALABRAS_TEMA = {
+    "espana": ["gobierno", "congreso", "senado", "psoe", "pp ", "vox", "sumar", "podemos", "feijóo",
+               "sánchez", "abascal", "ministr", "investidura", "elecciones", "diputad", "tribunal supremo",
+               "fiscal", "juez", "audiencia nacional", "moncloa", "generalitat", "junta electoral"],
+    "internacional": ["trump", "putin", "ucrania", "rusia", "israel", "gaza", "irán", "china", "eeuu",
+                      "estados unidos", "otan", "unión europea", "bruselas", "macron", "venezuela", "onu"],
+    "economia": ["ibex", "bolsa", "inflación", "ipc", "euros", "empresa", "banco", "paro", "empleo",
+                 "salario", "pensiones", "hacienda", "impuesto", "vivienda", "alquiler", "precio"],
+    "ciencia": ["científic", "estudio", "salud", "cáncer", "virus", "ia ", "inteligencia artificial",
+                "nasa", "clima", "temperatura", "medicamento", "hospital"],
+    "deportes": ["liga", "fútbol", "real madrid", "barça", "atlético", "champions", "partido", "gol",
+                 "seleccion", "nba", "tenis", "alcaraz", "fórmula 1", "entrenador"],
+    "cultura": ["película", "cine", "libro", "novela", "museo", "concierto", "festival", "premio",
+                "escritor", "exposición"],
+    "gente": ["lotería", "famos", "boda", "royal", "televisión", "presentador", "reality", "horóscopo"],
+}
+
+# --------------------------------------------------------------------------
+# Amarillismo: señales en el titular. Cada coincidencia suma un punto.
+# --------------------------------------------------------------------------
+
+EXPRESIONES_AMARILLAS = [
+    r"no te (lo )?creer[áa]s", r"lo que (pas[óo]|ocurri[óo]) despu[ée]s", r"te sorprender[áa]",
+    r"\bbrutal\b", r"\bzasca\b", r"\bhumill", r"\bdestroza", r"\brevienta", r"\bestalla",
+    r"\barrasa\b", r"\bsalvaje\b", r"\bdemoledor", r"\bbochorn", r"\bverg[üu]enza\b",
+    r"\bpillad[oa]s?\b", r"\bfulmina", r"\bridícul", r"\batiza\b", r"\bse mofa", r"\bse burla",
+    r"\bviral\b", r"incendia las redes", r"\blas redes (estallan|arden)", r"\bno da cr[ée]dito",
+    r"\balucinante\b", r"\bincre[íi]ble\b", r"\bimpactante\b", r"\bpatético", r"\bridiculiza",
+    r"\bdespedaza", r"\bdinamita\b", r"\bterremoto\b", r"\bbomba\b", r"\bescandal", r"\bpelotazo\b",
+    r"\bsin piedad\b", r"\bdeja ret[ra]atad", r"\bretrata a\b", r"\bla cara de\b", r"\bsonrojante",
+    r"\bnadie esperaba\b", r"\b(as[íi]|esto) es lo que\b", r"\bel motivo por el que\b",
+    r"\bla raz[óo]n por la que\b", r"\bmenudo\b", r"\bojo\b", r"\batenci[óo]n\b",
+]
+PATRON_AMARILLO = re.compile("|".join(EXPRESIONES_AMARILLAS), re.IGNORECASE)
+SIGLAS = re.compile(r"^[A-ZÁÉÍÓÚÑ0-9\-]{2,6}$")
+
+
+def amarillismo(titulo: str) -> int:
+    puntos = len(PATRON_AMARILLO.findall(titulo))
+    if "!" in titulo or "¡" in titulo:
+        puntos += 1
+    gritos = [p for p in re.findall(r"[A-ZÁÉÍÓÚÑ]{4,}", titulo) if not SIGLAS.match(p)]
+    if len(gritos) >= 2:
+        puntos += 1
+    if titulo.strip().endswith("?") and len(titulo) < 90:
+        puntos += 1
+    return puntos
+
+
+# --------------------------------------------------------------------------
+# Utilidades
+# --------------------------------------------------------------------------
+
+def sin_tildes(texto: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
+
+
+def limpiar_html(texto: str) -> str:
+    texto = re.sub(r"<[^>]+>", " ", texto or "")
+    texto = html.unescape(texto)
+    return re.sub(r"\s+", " ", texto).strip()
+
+
+def recortar(texto: str, maximo: int) -> str:
+    if len(texto) <= maximo:
+        return texto
+    corte = texto[:maximo].rsplit(" ", 1)[0].rstrip(",;:.-–")
+    return corte + "…"
+
+
+def normalizar_titulo(titulo: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", "", sin_tildes(titulo.lower())).strip()
+
+
+def ident(texto: str) -> str:
+    return hashlib.sha1(texto.encode("utf-8")).hexdigest()[:12]
+
+
+def fecha_de(entrada) -> datetime | None:
+    for clave in ("published_parsed", "updated_parsed"):
+        valor = entrada.get(clave)
+        if valor:
+            try:
+                return datetime(*valor[:6], tzinfo=timezone.utc)
+            except (TypeError, ValueError):
+                pass
+    for clave in ("published", "updated"):
+        valor = entrada.get(clave)
+        if valor:
+            try:
+                return parsedate_to_datetime(valor).astimezone(timezone.utc)
+            except (TypeError, ValueError):
+                pass
+    return None
+
+
+def descargar(url: str, intentos: int = 2) -> bytes:
+    ultimo = None
+    for intento in range(intentos):
+        try:
+            peticion = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-ES,es"})
+            with urllib.request.urlopen(peticion, timeout=25) as respuesta:
+                return respuesta.read()
+        except Exception as error:  # noqa: BLE001 - registramos cualquier fallo de red
+            ultimo = error
+            time.sleep(4 * (intento + 1))
+    raise ultimo
+
+
+def tramos_url(enlace: str) -> list[str]:
+    ruta = urllib.parse.urlparse(enlace).path.lower()
+    return [t for t in ruta.split("/") if t][:3]
+
+
+def clasificar_por_reglas(enlace: str, etiquetas: list[str], titulo: str):
+    """Devuelve (tema | None, es_opinion, excluir)."""
+    tramos = tramos_url(enlace)
+    # En la URL solo miramos las secciones (no el último tramo, que es el titular)
+    secciones = [t for t in tramos[:2] if not re.search(r"\d{4}|\.html?$|-.*-.*-", t)]
+    claves = secciones + [sin_tildes(e.lower()).replace(" ", "-") for e in etiquetas[:3]]
+    if any(c in EXCLUIR for c in secciones):
+        return None, False, True
+    opinion = any(c in OPINION for c in claves) or bool(re.match(r"^(tribuna|opini[óo]n|editorial)\b", titulo, re.I))
+    for clave in claves:
+        if clave in SECCIONES:
+            return SECCIONES[clave], opinion, False
+    return None, opinion, False
+
+
+def tema_por_palabras(titulo: str) -> str | None:
+    texto = " " + titulo.lower() + " "
+    puntos = Counter()
+    for tema, palabras in PALABRAS_TEMA.items():
+        for palabra in palabras:
+            if palabra in texto:
+                puntos[tema] += 1
+    return puntos.most_common(1)[0][0] if puntos else None
+
+
+# --------------------------------------------------------------------------
+# Recogida
+# --------------------------------------------------------------------------
+
+def leer_feed(medio: dict, url: str, google: bool = False) -> list[dict]:
+    datos = descargar(url)
+    feed = feedparser.parse(datos)
+    articulos = []
+    for entrada in feed.entries:
+        titulo = limpiar_html(entrada.get("title", ""))
+        enlace = entrada.get("link", "")
+        if not titulo or not enlace:
+            continue
+        if google:
+            # «Titular - Nombre del medio»
+            titulo = re.sub(r"\s+[-–|]\s+[^-–|]{2,40}$", "", titulo).strip()
+            resumen = ""
+            fuente = (entrada.get("source") or {}).get("href", "")
+            etiquetas = []
+        else:
+            resumen = recortar(limpiar_html(entrada.get("summary", "")), 260)
+            fuente = ""
+            etiquetas = [t.get("term", "") for t in entrada.get("tags", []) if t.get("term")]
+        fecha = fecha_de(entrada)
+        tema, opinion, excluir = clasificar_por_reglas(enlace, etiquetas, titulo)
+        if excluir:
+            continue
+        articulos.append({
+            "id": ident(enlace),
+            "medio": medio["id"],
+            "titulo": titulo,
+            "resumen": resumen if resumen != titulo else "",
+            "enlace": enlace,
+            "fecha": (fecha or AHORA).isoformat(timespec="minutes"),
+            "tema_regla": tema,
+            "opinion": opinion,
+            "amarillismo": amarillismo(titulo),
+            "via": "google" if google else "rss",
+            "_fuente": fuente,
+        })
+    return articulos
+
+
+def recoger_medio(medio: dict) -> tuple[list[dict], dict]:
+    estado = {"medio": medio["id"], "feeds": []}
+    articulos: list[dict] = []
+    for url in medio.get("feeds", []):
+        try:
+            nuevos = leer_feed(medio, url)
+            estado["feeds"].append({"url": url, "ok": True, "articulos": len(nuevos)})
+            articulos += nuevos
+        except Exception as error:  # noqa: BLE001
+            estado["feeds"].append({"url": url, "ok": False, "error": f"{type(error).__name__}: {error}"[:160]})
+    return articulos, estado
+
+
+def recoger_google(medio: dict, estado: dict) -> list[dict]:
+    consulta = urllib.parse.quote_plus(medio["google_news"] + " when:1d")
+    url = f"https://news.google.com/rss/search?q={consulta}&hl=es&gl=ES&ceid=ES:es"
+    try:
+        nuevos = leer_feed(medio, url, google=True)
+        estado["feeds"].append({"url": url, "ok": True, "articulos": len(nuevos), "google_news": True})
+        return nuevos
+    except Exception as error:  # noqa: BLE001
+        estado["feeds"].append({"url": url, "ok": False, "google_news": True,
+                                "error": f"{type(error).__name__}: {error}"[:160]})
+        return []
+
+
+def deduplicar(articulos: list[dict]) -> list[dict]:
+    vistos_enlace, vistos_titulo, unicos = set(), set(), []
+    for a in sorted(articulos, key=lambda x: x["via"] != "rss"):  # preferimos el RSS propio
+        clave_titulo = (a["medio"], normalizar_titulo(a["titulo"]))
+        if a["enlace"] in vistos_enlace or clave_titulo in vistos_titulo:
+            continue
+        vistos_enlace.add(a["enlace"])
+        vistos_titulo.add(clave_titulo)
+        unicos.append(a)
+    return unicos
+
+
+def cargar_anteriores() -> list[dict]:
+    if not SALIDA.exists():
+        return []
+    try:
+        previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    articulos = []
+    for historia in previo.get("historias", []):
+        for a in historia.get("articulos", []):
+            a = dict(a)
+            a.setdefault("tema_regla", None)
+            a.setdefault("via", "rss")
+            articulos.append(a)
+    return articulos
+
+
+# --------------------------------------------------------------------------
+# Agrupación
+# --------------------------------------------------------------------------
+
+def vectores(textos: list[str]) -> np.ndarray:
+    from fastembed import TextEmbedding
+
+    cache = RAIZ / ".cache_modelo"
+    modelo = TextEmbedding(MODELO, cache_dir=str(cache))
+    matriz = np.array(list(modelo.embed(textos, batch_size=64)), dtype=np.float32)
+    matriz /= np.linalg.norm(matriz, axis=1, keepdims=True) + 1e-9
+    return matriz
+
+
+VACIAS = set(sin_tildes(p) for p in (
+    "el la los las un una unos unas de del al a en y o u que se su sus por para con sin sobre tras entre ante "
+    "bajo desde hasta como más mas menos muy ya no si sí lo le les me te nos este esta estos estas ese esa eso "
+    "esto es son ha han hay ser será fue era tiene tienen dice dicen asegura afirma pide qué cómo cuándo quién "
+    "así otro otra todo todos toda todas hoy ayer mañana año años día días durante pero aunque cuando donde porque "
+    "directo última hora claves").split())
+
+
+def palabras(texto: str) -> list[str]:
+    return [p for p in re.findall(r"[a-z0-9ñ]{3,}", sin_tildes(texto.lower())) if p not in VACIAS]
+
+
+def agrupar(matriz: np.ndarray, textos: list[str]) -> np.ndarray:
+    """Une titulares de la misma noticia.
+
+    Mezcla el parecido de significado (embeddings) con el de palabras concretas
+    (TF-IDF): dos titulares del mismo hecho suelen compartir nombres y cifras,
+    mientras que dos noticias del mismo tema general no.
+    """
+    from sklearn.cluster import AgglomerativeClustering
+    from sklearn.feature_extraction.text import TfidfVectorizer
+
+    if len(matriz) < 2:
+        return np.zeros(len(matriz), dtype=int)
+    tfidf = TfidfVectorizer(tokenizer=palabras, lowercase=False, sublinear_tf=True, token_pattern=None)
+    t = tfidf.fit_transform(textos)
+    parecido = (1 - PESO_PALABRAS) * (matriz @ matriz.T) + PESO_PALABRAS * (t @ t.T).toarray()
+    distancia = np.clip(1 - parecido, 0, 2)
+    modelo = AgglomerativeClustering(n_clusters=None, metric="precomputed", linkage="average",
+                                     distance_threshold=UMBRAL_DISTANCIA)
+    return modelo.fit_predict(distancia)
+
+
+def completar_temas(articulos: list[dict], matriz: np.ndarray) -> None:
+    conocidos = [i for i, a in enumerate(articulos) if a.get("tema_regla")]
+    if conocidos:
+        base = matriz[conocidos]
+    for i, a in enumerate(articulos):
+        if a.get("tema_regla"):
+            a["tema"] = a["tema_regla"]
+            continue
+        tema = None
+        if conocidos:
+            sim = base @ matriz[i]
+            mejores = np.argsort(-sim)[:7]
+            votos = Counter()
+            for j in mejores:
+                if sim[j] > 0.35:
+                    votos[articulos[conocidos[j]]["tema_regla"]] += float(sim[j])
+            if votos:
+                tema = votos.most_common(1)[0][0]
+        a["tema"] = tema or tema_por_palabras(a["titulo"]) or "sociedad"
+
+
+def tramo_de(escala: float, tramos: list[dict]) -> str:
+    for t in tramos:
+        if escala <= t["hasta"]:
+            return t["id"]
+    return tramos[-1]["id"]
+
+
+def construir_historias(articulos, matriz, etiquetas, medios, tramos):
+    grupos = defaultdict(list)
+    for i, g in enumerate(etiquetas):
+        grupos[int(g)].append(i)
+
+    def escala(m):
+        return medios[m].get("escala")
+
+    izquierda_total = sum(1 for m in medios if escala(m) is not None and escala(m) < 5)
+    derecha_total = sum(1 for m in medios if escala(m) is not None and escala(m) > 6)
+    historias = []
+    for indices in grupos.values():
+        arts = [articulos[i] for i in indices]
+        centro = matriz[indices].mean(axis=0)
+        cercania = matriz[indices] @ centro
+        # titular representativo: el más cercano al centro, penalizando verificadores, opinión y amarillismo
+        orden = sorted(range(len(indices)), key=lambda k: (escala(arts[k]["medio"]) is None, arts[k]["opinion"],
+                                                          arts[k]["amarillismo"] > 0, -cercania[k]))
+        principal = arts[orden[0]]
+        verificadores = sorted({a["medio"] for a in arts if escala(a["medio"]) is None})
+
+        medios_en = sorted({a["medio"] for a in arts if escala(a["medio"]) is not None}, key=escala)
+        cobertura = Counter(tramo_de(medios[m]["escala"], tramos) for m in medios_en)
+        izq = sum(1 for m in medios_en if medios[m]["escala"] < 5)
+        der = sum(1 for m in medios_en if medios[m]["escala"] > 6)
+        punto_ciego = None
+        if (izq >= 3 and der == 0) or (izq >= 5 and der <= 1):
+            punto_ciego = "derecha"      # la derecha apenas lo cuenta
+        elif (der >= 3 and izq == 0) or (der >= 5 and izq <= 1):
+            punto_ciego = "izquierda"    # la izquierda apenas lo cuenta
+
+        temas = Counter()
+        for a in arts:
+            temas[a["tema"]] += 2 if a.get("tema_regla") else 1
+        fechas = sorted(a["fecha"] for a in arts)
+        historias.append({
+            "id": ident(min(a["enlace"] for a in arts)),
+            "titulo": principal["titulo"],
+            "resumen": principal.get("resumen", ""),
+            "tema": temas.most_common(1)[0][0],
+            "primera": fechas[0],
+            "ultima": fechas[-1],
+            "n_medios": len(medios_en),
+            "medios": medios_en,
+            "cobertura": {t["id"]: cobertura.get(t["id"], 0) for t in tramos},
+            "izquierda": izq,
+            "derecha": der,
+            "punto_ciego": punto_ciego,
+            "verificadores": verificadores,
+            "solo_opinion": all(a["opinion"] for a in arts),
+            "articulos": [
+                {k: v for k, v in a.items() if not k.startswith("_")}
+                for a in sorted(arts, key=lambda a: (escala(a["medio"]) if escala(a["medio"]) is not None else 99,
+                                                     a["fecha"]))
+            ],
+        })
+    historias.sort(key=lambda h: (h["n_medios"] >= 2, h["ultima"]), reverse=True)
+    return historias, izquierda_total, derecha_total
+
+
+# --------------------------------------------------------------------------
+
+def main() -> int:
+    config = json.loads(MEDIOS.read_text(encoding="utf-8"))
+    fuentes = config["medios"] + [dict(v, escala=None, verificador=True) for v in config.get("verificadores", [])]
+    medios = {m["id"]: m for m in fuentes}
+    tramos = config["escala"]["tramos"]
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        resultados = list(pool.map(recoger_medio, fuentes))
+
+    nuevos, estados = [], []
+    for medio, (arts, estado) in zip(fuentes, resultados):
+        if medio.get("google_news") and (len(arts) < MIN_ARTICULOS_FEED or medio.get("google_news_siempre")):
+            arts += recoger_google(medio, estado)
+            time.sleep(3)  # Google News corta si se le pide mucho seguido
+        estado["articulos"] = len(arts)
+        nuevos += arts
+        estados.append(estado)
+
+    limite = AHORA - timedelta(hours=VENTANA_HORAS)
+    todos = deduplicar(nuevos + cargar_anteriores())
+    todos = [a for a in todos if a["medio"] in medios and datetime.fromisoformat(a["fecha"]) >= limite]
+    # fechas futuras (zonas horarias mal puestas en algún RSS)
+    for a in todos:
+        if datetime.fromisoformat(a["fecha"]) > AHORA + timedelta(minutes=30):
+            a["fecha"] = AHORA.isoformat(timespec="minutes")
+
+    if not todos:
+        print("No hay artículos: no se toca noticias.json", file=sys.stderr)
+        return 1
+
+    textos = [a["titulo"] + ". " + a.get("resumen", "")[:160] for a in todos]
+    matriz = vectores(textos)
+    completar_temas(todos, matriz)
+    etiquetas = agrupar(matriz, textos)
+    historias, izq_total, der_total = construir_historias(todos, matriz, etiquetas, medios, tramos)
+
+    salida = {
+        "generado": AHORA.isoformat(timespec="minutes"),
+        "escala": config["escala"],
+        "temas": TEMAS,
+        "medios": {m["id"]: {"nombre": m["nombre"], "escala": m["escala"], "origen": m.get("origen", ""),
+                             "tramo": tramo_de(m["escala"], tramos) if m["escala"] is not None else "verificador"}
+                   for m in fuentes},
+        "lados": {"izquierda": izq_total, "derecha": der_total},
+        "historias": historias,
+    }
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    ESTADO.write_text(json.dumps({"generado": salida["generado"], "articulos": len(todos),
+                                  "historias": len(historias),
+                                  "varios_medios": sum(1 for h in historias if h["n_medios"] >= 2),
+                                  "medios": estados}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(todos)} artículos, {len(historias)} historias "
+          f"({salida and sum(1 for h in historias if h['n_medios'] >= 2)} con varios medios)")
+    for e in estados:
+        fallos = [f for f in e["feeds"] if not f["ok"]]
+        print(f"  {e['medio']:15s} {e['articulos']:4d}" + (f"  FALLOS: {len(fallos)}" if fallos else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

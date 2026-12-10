@@ -1,9 +1,6 @@
-node_modules
-dist
-dist-servidor
-*.log
+.cache_modelo/
+__pycache__/
+*.pyc
+.vercel/
 .DS_Store
-capturas/
-src/assets/web/
-.vercel
-.env
+data/
