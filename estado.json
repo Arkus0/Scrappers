@@ -1,0 +1,1130 @@
+{
+ "generado": "2026-12-12T10:19+00:00",
+ "articulos": 2682,
+ "historias": 1425,
+ "varios_medios": 334,
+ "descartados": {
+  "sección de opinión u ocio": 365,
+  "parece opinión u ocio": 56,
+  "pieza de servicio": 40,
+  "deportes o gente": 23
+ },
+ "avisos": {
+  "activado": false
+ },
+ "google_news": {
+  "resueltos_ahora": 148,
+  "fallidos": 2,
+  "sin_resolver": 651,
+  "de_cache": 78
+ },
+ "lista_descartados": [
+  {
+   "medio": "ser",
+   "titulo": "Mourinho respalda a Giménez por ensalzar al Real Madrid: \"Ha dicho simplemente la verdad\"",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Aritz Gabilondo: \"El Barça es un equipo más concebido para ligas que para Champions, lo contrario que el Real Madrid\"",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Elche CF - Sevilla FC: resumen, resultado y goles del partido de la jornada 16 de LaLiga EA Sports",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "El ingenioso truco sonoro con el que José María Forqué burló la censura franquista en 'Accidente 703'",
+   "p": 0.67,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "ser",
+   "titulo": "La predicción de la jefa de Cultura de la SER sobre 'La bola negra' en los Oscar: \"Creo que lo tiene asegurado\"",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Los 50 mejores libros de 2026",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Un rebaño en el bulevar de Alcalá: Nueva York superó hace décadas el debate que Madrid aún no entiende",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Inde Navarrette, estrella de ‘Obsession’: “Quiero escribir, producir, dirigir y ¡que me dejen equivocarme y aprender de los errores!”",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "El retorn, com una pel·lícula",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Netón Vega: el cantante mexicano deja las drogas y la violencia... y abraza el sexo",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Polémica tras relajar Vox los controles por tuberculosis bovina en Castilla y León: “Es como si mi mecánico me pasara la ITV”",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Frank Maza: “A la gente cada vez le interesa más la música de verdad. No entrar en Instagram, donde no sé lo que es verdad y lo que no”",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Santi, fontanero de 37 años con su propio negocio: \"Me quedaron ocho o nueve asignaturas, solo aprobaba gimnasia\"",
+   "p": 0.43,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Juanma Lorente, abogado laboralista, sobre los días de asuntos propios: \"Hay convenios colectivos que no los tienen y no es ninguna locura\"",
+   "p": 0.45,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Daniel Rojas, electricista autónomo: Al año me quedan unos beneficios de unos 24.700 euros, que no está nada mal. No me quejo, son 2.060 euros al mes",
+   "p": 0.45,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Iñaki Barredo, abogado, explica por qué tener una cuenta bancaria a nombre de dos personas no significa que la mitad del dinero sea de cada una",
+   "p": 0.11,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "De poder comprarte 14 coches a solo siete: el poder adquisitivo que ha perdido 'El Gordo' de la Lotería de Navidad en 20 años",
+   "p": 0.84,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Comprobar Euromillones: resultados y números premiados en el sorteo del viernes, 11 de diciembre, en directo",
+   "p": 0.67,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Borrar la memoria",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Los mejores libros de ficción de 2026",
+   "p": 0.78,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Inde Navarrette, el fenómeno de 'Obsession' que pasó de no tener trabajo a luchar por el Oscar: “No soy solo la chica de moda”",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "No es una inocente fábula de animalitos: diez lecciones y algunas cuentas pendientes de ‘Rebelión en la granja’",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Un acertante de Euromillones se lleva el bote de 157 millones de euros",
+   "p": 0.28,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "¿Invitadas de negro? Una experta en protocolo revela las reglas de oro para llevar este color a una boda",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Tengamos la transición en paz",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Niño Becerra, economista, sobre la concentración de la riqueza: \"Ya se dio a finales del siglo XIX, pero no era el momento de oligopolios\"",
+   "p": 0.13,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "7 pautas de nutricionista para cuidar tu alimentación y tu metabolismo este otoño",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Del siamés al maine coon: los diferentes caminos genéticos que dan lugar a los ojos azules en los gatos",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Comprobar Bonoloto: resultados de este viernes 11 de diciembre",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Comprobar el cuponazo de la ONCE: resultados",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Comprobar Euromillones: resultados del viernes 11 de diciembre de 2026",
+   "p": 0.56,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Ideas para la cultura que viene",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Las mujeres de mediana edad están estupendas",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "La ciudad más viva",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Julia Bombín (83 años) lleva 60 al frente del restaurante Asturianos, en Madrid: “Todos los días bajo a las 9:30, desayuno y trabajo hasta las 17:00 de la tarde”",
+   "p": 0.8,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Los mandarines del ballet: ¿quién dicta las tendencias en el mundo de la danza?",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Llama de amor viva",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Ayer y hoy del ‘escriptor convidat’",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "El legado de Artur Blasco",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "El shock del futuro",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "José Ramón López, asesor fiscal: \"La Seguridad Social es uno de los organismos más quebrados y cuando llegue el momento de jubilarnos no sabemos qué es lo que nos va a quedar\"",
+   "p": 0.2,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Gonzalo Bernardos, economista: \"Mis amigos se compraron una casa antes de casarse, yo fui el único que no se la compró\"",
+   "p": 0.41,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Joan, fontanero: \"Puedes reducir el consumo de energía en casa entre un 7 y un 10 % por cada grado menos. Lo recomendable es ajustar el termostato entre 19 y 22 grados y bajar las persianas por la noche\"",
+   "p": 0.41,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Daniel Domínguez, banquero: \"El Gordo de la Lotería de Navidad antes valía cuatro veces más, si lo traemos al presente con los datos actuales de inflación equivale casi a un millón y medio de euros\"",
+   "p": 0.31,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Jesús Morán, arquitecto técnico: \"Baja la persiana en cuanto anochezca. La ventana pierde entre un 21 y un 48% menos\"",
+   "p": 0.63,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "La ciencia demuestra que la música reduce el dolor (y así es como nos afecta)",
+   "p": 0.63,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "El truco que puedes usar en caso de emergencia si te deja de funcionar la pantalla táctil del móvil",
+   "p": 0.4,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "antena3",
+   "titulo": "El grupo Supersubmarina anuncia su regreso a los escenarios diez años después de su accidente",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elmundo",
+   "titulo": "De repente, Bigote Arrocet",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elmundo",
+   "titulo": "Cócteles con historia setentera",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elespanol",
+   "titulo": "Sara Vega, CMO de Fnac España: \"Las recomendaciones pesan más que la lista de los más vendidos\"",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Mourinho defiende a Giménez tras decir que el Real Madrid es el club más grande del mundo: «Sólo ha dicho la verdad»",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Gonzalo Bernardos, economista, sobre los jóvenes: «El chaval que quiere ahorrar para comprar una vivienda se hace tres vacaciones y come de buen restaurante dos o tres veces»",
+   "p": 0.43,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Santiago Calvo, economista, sobre el aumento de las bajas laborales: «En España hemos pasado de 2,4 a cinco semanas al año»",
+   "p": 0.14,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Laura Lobo, abogada, revela qué sucede antes de un juicio de divorcio y por qué no tienes que aceptar un acuerdo: puedes exigir que se celebre el juicio",
+   "p": 0.53,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Emanuele, fontanero italiano en España, sobre los ‘pseudofontaneros’: «Cobrar 80 euros por eso es peligroso»",
+   "p": 0.22,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Última jornada aragonesa del Camino: Ruesta, la gran subida y el paso a Navarra",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Un García Lorca olvidado: amor a España y una angustia por el más allá",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La liturgia de la montería",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Esta es la mejor película de Michael Caine, según los lectores de El Debate",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Las 5 películas que te recomienda El Debate para ver en casa este fin de semana",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "El verdadero motivo por el que los niños de San Ildefonso cantan los premios de la Lotería de Navidad",
+   "p": 0.42,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Aquilino Duque, pensador inoportunista",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Cuatro estampas sevillanas para la Guadalupana",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Merengue de Córdoba",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Mons. John Magee",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Cowboys de Medianoche: Las películas que han \"arreglado el año\" de Garci y su gran decepción",
+   "p": 0.9,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "De qué madera están hechas las bolas de la Lotería de Navidad y cuánto pesan exactamente",
+   "p": 0.38,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Todo lo que no te puedes perder hoy en Netflix, Movistar y HBO",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Se veía venir: GTA VI entra en el Olimpo del entretenimiento tras ganar el GOTY y siete premios más",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "La decisión de La Séptima sobre el futuro de Alba Carrillo y la reacción de Gema Fernández",
+   "p": 0.88,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Crónica Rosa: Gabriela Guillén presenta sus memorias sin Bertín Osborne",
+   "p": 0.93,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Letizia acierta con un total look burdeos y joyas de Bárbara Goenaga en el Palacio Real",
+   "p": 0.8,
+   "motivo": "tema"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Ignacio de la Calzada, abogado laboralista: \"Estando de baja está prohibidísimo que una persona trabaje en otro sitio o hacer algo que perjudique la recuperación; la Seguridad Social podría reclamar lo cobrado\"",
+   "p": 0.19,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Ana Domingo (29), camionera: \"Vivo en el camión porque no puedo permitirme pagar un alquiler y mantenerlo a la vez. Al final, acabas viviendo al día\"",
+   "p": 0.88,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "José Manuel Orta, asesor fiscal: \"Aplazar el rescate del plan de pensiones a enero permite trasladar su tributación al siguiente ejercicio fiscal y retrasar su liquidación en la declaración anual del IRPF\"",
+   "p": 0.02,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "9:00H | 12 DIC 2026 | BOLETÍN",
+   "p": 0.57,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Ignacio Solsona, abogado laboralista: \"Son compatibles con la pensión de jubilación todas las actividades por cuenta propia cuya facturación anual no supere el salario mínimo interprofesional\"",
+   "p": 0.12,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "José Ángel Cuadrado, experto en tecnología: \"Con la nueva inteligencia artificial Muse podemos consultar la información que ha almacenado, modificarla o eliminar aquello que no nos interese\"",
+   "p": 0.19,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Marruecos: paz, interés nacional y cooperación",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Sandra, camionera: \"Jamás imaginé que conduciría un camión. Fue un reto, tuve que empezar de cero y lo que parecía imposible se convirtió en algo cotidiano\"",
+   "p": 0.89,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Cómo se cobra un décimo de la Lotería de Navidad que ha sido comprado por internet: las diferencias con el décimo físico y los plazos a tener en cuenta",
+   "p": 0.2,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Irene Gil, experta en fiscalidad: \"Si compartes un décimo, debes dejar por escrito antes del sorteo quiénes participan y qué porcentaje corresponde a cada uno para evitar que Hacienda lo considere una donación\"",
+   "p": 0.58,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Calculadora de premios de la Lotería de Navidad 2026: cuánto puede tocarte por cada euro jugado o por un décimo de 20 euros",
+   "p": 0.72,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Una memoria que rescata",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Arteta se rinde a Mbappé tras la victoria del Real Madrid: \"No me podía creer lo que estaba viendo\"",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "abc",
+   "titulo": "¿Es la kombucha realmente tan saludable como parece? Un estudio pone a prueba sus supuestos beneficios",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "\"Hemos trabajado para poder hacerles daño\"",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Grupo Alega Cantabria vuelve al fortín para reencontrase con la victoria",
+   "p": 0.78,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Drasanvi Gel Íntimo Femenino Ph 4.5 300 ml precio: desde 12,78 € en 2 tiendas (diciembre de 2026)",
+   "p": 0.31,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Agostini deja en la lona a Rossi: \"He ganado más que él, debería tenerme envidia\"",
+   "p": 0.92,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "\"Alcaraz y Sinner están al mismo nivel que Nadal, Federer y Djokovic\": un tenista abre el debate",
+   "p": 0.97,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "El tricampeón del mundo que se rinde al adiós de Márquez: \"Es todavía más grande...\"",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "El legendario entrenador que sitúa a Sinner y Alcaraz por encima de Nadal, Djokovic y Federer: \"No tienen...\"",
+   "p": 0.97,
+   "motivo": "tema"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Qué sabemos de los mensajes contra la carne de Castilla y León tras abrirse el control sanitario a veterinarios privados",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Cesta de Navidad o experiencias: ¿qué prefieren los empleados?",
+   "p": 0.77,
+   "motivo": "tema"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Cantautores feministas: reivindicar la igualdad a ritmo de música",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Sin tema claro",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Consentimiento de cookies",
+   "p": 0.99,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "El cocinero mexicano Lucio Usobiaga recibe el Basque Culinary World Prize 2026",
+   "p": 0.78,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Manifestación en Ceuta contra el racismo",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Concierto de la banda Hombres G en el Movistar Arena",
+   "p": 0.86,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Invictus Games Birmingham 2027 - UK team announcement",
+   "p": 0.93,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Goleadas de buen recuerdo con Australia y Argentina y la incógnita con Malaui",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Álex Baena sufre una lesión muscular en el muslo izquierdo",
+   "p": 0.78,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Pedro Marques, nuevo director deportivo del RCD Mallorca",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Carla, la joven que perdió piernas y brazos por una bacteria, ya puede conducir: \"Ahora tengo más autonomía e independencia\"",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "María pone voz a los avances contra el cáncer de mama que podrían evitar la quimio: \"No es lo mismo tener un cáncer ahora que hace 10 años\"",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "El décimo 18126 de la Lotería de Navidad, fecha del accidente de Adamuz, vendido íntegro por una administración Valencia",
+   "p": 0.38,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "La viñeta de Javirroyo: \"Guía definitiva de regalos\"",
+   "p": 0.86,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Sebastián Ramírez, abogado, sobre la ayuda de la Seguridad Social de hasta 1.380 euros al año por hijo: “Da igual dónde vivas, es para todo el país”",
+   "p": 0.4,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Jordi Cruz, chef y jurado de MasterChef: \"Para hacer patatas bravas se necesita una patata agria, porque quedará crujiente por fuera y blandita por dentro\"",
+   "p": 0.79,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Ignacio Solsona, abogado laboralista, sobre trabajar después de jubilarse: “Se puede cobrar incluso el 100 % de la pensión”",
+   "p": 0.16,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Un niño que nace con solo un 2% de visión establece a los 8 años ocho récords mundiales de atletismo sin precedentes y sueña con los Juegos Paralímpicos",
+   "p": 0.84,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Los mecánicos coinciden: qué se debe comprobar antes de comprar un coche usado para ahorrarse miles de euros",
+   "p": 0.77,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Éric Cantona se hace viral por sus declaraciones sobre Pedro Sánchez: \"Ha estado del lado correcto en lo nacional y lo internacional\"",
+   "p": 0.88,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas Franchinishop.es: hasta -70% (diciembre 2026) · Público",
+   "p": 0.8,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "MotoGP anuncia los nuevos horarios para los Grandes Premios del Mundial 2027",
+   "p": 0.8,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Fiesta punk hoy en Las Cigarreras de Alicante con tres conciertos",
+   "p": 0.93,
+   "motivo": "clasificador"
+  }
+ ],
+ "medios": [
+  {
+   "medio": "publico",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Apublico.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "lasexta",
+   "feeds": [
+    {
+     "url": "https://www.lasexta.com/rss/351410.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://www.lasexta.com/rss/351711.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alasexta.com%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 70,
+     "google_news": true
+    }
+   ],
+   "articulos": 106
+  },
+  {
+   "medio": "ser",
+   "feeds": [
+    {
+     "url": "https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml",
+     "ok": true,
+     "articulos": 20
+    }
+   ],
+   "articulos": 20
+  },
+  {
+   "medio": "rtve",
+   "feeds": [
+    {
+     "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+     "ok": true,
+     "articulos": 40
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Artve.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 82,
+     "google_news": true
+    }
+   ],
+   "articulos": 122
+  },
+  {
+   "medio": "elpais",
+   "feeds": [
+    {
+     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+     "ok": true,
+     "articulos": 122
+    }
+   ],
+   "articulos": 122
+  },
+  {
+   "medio": "elperiodico",
+   "feeds": [
+    {
+     "url": "https://www.elperiodico.com/es/rss/politica/rss.xml",
+     "ok": true,
+     "articulos": 49
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/internacional/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/economia/rss.xml",
+     "ok": true,
+     "articulos": 48
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/sociedad/rss.xml",
+     "ok": true,
+     "articulos": 45
+    }
+   ],
+   "articulos": 192
+  },
+  {
+   "medio": "eldiario",
+   "feeds": [
+    {
+     "url": "https://www.eldiario.es/rss/",
+     "ok": true,
+     "articulos": 84
+    }
+   ],
+   "articulos": 84
+  },
+  {
+   "medio": "20minutos",
+   "feeds": [
+    {
+     "url": "https://www.20minutos.es/rss/",
+     "ok": true,
+     "articulos": 155
+    }
+   ],
+   "articulos": 155
+  },
+  {
+   "medio": "lavanguardia",
+   "feeds": [
+    {
+     "url": "https://www.lavanguardia.com/rss/home.xml",
+     "ok": true,
+     "articulos": 107
+    }
+   ],
+   "articulos": 107
+  },
+  {
+   "medio": "europapress",
+   "feeds": [
+    {
+     "url": "https://www.europapress.es/rss/rss.aspx",
+     "ok": true,
+     "articulos": 8
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Aeuropapress.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 108
+  },
+  {
+   "medio": "telecinco",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Atelecinco.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "elconfidencial",
+   "feeds": [
+    {
+     "url": "https://rss.elconfidencial.com/espana/",
+     "ok": true,
+     "articulos": 5
+    },
+    {
+     "url": "https://rss.elconfidencial.com/mundo/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/economia/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/tecnologia/",
+     "ok": true,
+     "articulos": 15
+    }
+   ],
+   "articulos": 50
+  },
+  {
+   "medio": "ondacero",
+   "feeds": [
+    {
+     "url": "https://www.ondacero.es/rss/8286.xml",
+     "ok": true,
+     "articulos": 51
+    },
+    {
+     "url": "https://www.ondacero.es/rss/8145.xml",
+     "ok": true,
+     "articulos": 51
+    }
+   ],
+   "articulos": 102
+  },
+  {
+   "medio": "antena3",
+   "feeds": [
+    {
+     "url": "https://www.antena3.com/noticias/rss/4013050.xml",
+     "ok": true,
+     "articulos": 49
+    }
+   ],
+   "articulos": 49
+  },
+  {
+   "medio": "elmundo",
+   "feeds": [
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+     "ok": true,
+     "articulos": 16
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
+     "ok": true,
+     "articulos": 48
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml",
+     "ok": true,
+     "articulos": 47
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml",
+     "ok": true,
+     "articulos": 56
+    }
+   ],
+   "articulos": 167
+  },
+  {
+   "medio": "elespanol",
+   "feeds": [
+    {
+     "url": "https://www.elespanol.com/rss/",
+     "ok": true,
+     "articulos": 29
+    }
+   ],
+   "articulos": 29
+  },
+  {
+   "medio": "larazon",
+   "feeds": [
+    {
+     "url": "https://www.larazon.es/rss/portada.xml",
+     "ok": false,
+     "error": "HTTPError: HTTP Error 503: Service Unavailable"
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alarazon.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "okdiario",
+   "feeds": [
+    {
+     "url": "https://okdiario.com/feed",
+     "ok": true,
+     "articulos": 48
+    },
+    {
+     "url": "https://okdiario.com/espana/feed",
+     "ok": true,
+     "articulos": 28
+    },
+    {
+     "url": "https://okdiario.com/internacional/feed",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://okdiario.com/economia/feed",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 176
+  },
+  {
+   "medio": "abc",
+   "feeds": [
+    {
+     "url": "https://www.abc.es/rss/2.0/portada/",
+     "ok": true,
+     "articulos": 21
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/espana/",
+     "ok": true,
+     "articulos": 5
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/internacional/",
+     "ok": true,
+     "articulos": 25
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/economia/",
+     "ok": true,
+     "articulos": 25
+    }
+   ],
+   "articulos": 76
+  },
+  {
+   "medio": "eldebate",
+   "feeds": [
+    {
+     "url": "https://www.eldebate.com/rss/home.xml",
+     "ok": true,
+     "articulos": 109
+    }
+   ],
+   "articulos": 109
+  },
+  {
+   "medio": "libertaddigital",
+   "feeds": [
+    {
+     "url": "https://feeds2.feedburner.com/libertaddigital/portada",
+     "ok": true,
+     "articulos": 147
+    }
+   ],
+   "articulos": 147
+  },
+  {
+   "medio": "cope",
+   "feeds": [
+    {
+     "url": "https://www.cope.es/rss/actualidad.xml",
+     "ok": true,
+     "articulos": 118
+    },
+    {
+     "url": "https://www.cope.es/api/es/actualidad/news/rss.xml",
+     "ok": true,
+     "articulos": 20
+    }
+   ],
+   "articulos": 138
+  },
+  {
+   "medio": "maldita",
+   "feeds": [
+    {
+     "url": "https://maldita.es/feed/",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 50
+  },
+  {
+   "medio": "newtral",
+   "feeds": [
+    {
+     "url": "https://www.newtral.es/feed/",
+     "ok": true,
+     "articulos": 10
+    }
+   ],
+   "articulos": 10
+  },
+  {
+   "medio": "efeverifica",
+   "feeds": [
+    {
+     "url": "https://verifica.efe.com/feed/",
+     "ok": true,
+     "articulos": 30
+    }
+   ],
+   "articulos": 30
+  }
+ ]
+}
