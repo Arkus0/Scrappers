@@ -1,0 +1,1394 @@
+{
+ "generado": "2026-12-19T15:54+00:00",
+ "articulos": 2875,
+ "historias": 1517,
+ "varios_medios": 388,
+ "descartados": {
+  "sección de opinión u ocio": 349,
+  "parece opinión u ocio": 74,
+  "pieza de servicio": 57,
+  "deportes o gente": 32
+ },
+ "avisos": {
+  "activado": false
+ },
+ "google_news": {
+  "resueltos_ahora": 146,
+  "fallidos": 4,
+  "sin_resolver": 441,
+  "de_cache": 130
+ },
+ "lista_descartados": [
+  {
+   "medio": "ser",
+   "titulo": "Deportivo de A Coruña-Real Madrid: sigue en directo la rueda de prensa de José Mourinho previa al partido de LaLiga",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Sevilla FC-Racing de Santander, en directo: el partido de la jornada 17 de LaLiga, en vivo",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Pieza a pieza, la gran historia del puzzle",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "El gran regreso de Raphael: el cantante vuelve a los escenarios este sábado en Madrid menos de un mes después de su hospitalización",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Un gran personaje literario",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Diego Ribas: \"A la tercera que nos dijeron 'esto es el Real Madrid' dimos las gracias y nos fuimos\"",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Tierra de mujeres",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Woodward, un mite generacional",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Los siete libros de la semana: la vejez según Diana Athill y los terrores domésticos de Jon Bilbao y Camila Fabbri",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Sufjan Stevens o el milagro de los villancicos bellos",
+   "p": 0.98,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Darro, la nueva austeridad",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Los mejores libros infantiles y juveniles para la carta a los Reyes Magos o Papá Noel",
+   "p": 0.76,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Nathan Fielder, el mago de la incomodidad detrás de ‘You Can See Everything’: “Me encanta conocer gente rara”",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "La (otra) lista de Babelia: los lectores eligen los libros del año, con Carrère y Portero también a la cabeza, pero algunas sorpresas",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Todo el mundo bajo sospecha",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "El Parlament cierra el último pleno del año con los tradicionales villancicos y la despedida de Puigdemont, Sans, Batet, Albert y Berrio",
+   "p": 0.4,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Javi, electricista autónomo: \"Yo tengo mi tarifa. No puedo consentir estar trabajando 12 horas diarias para que luego no te quede ni un sueldo\"",
+   "p": 0.42,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "La vivienda adelanta a las deudas como destino preferido de los que ganen El Gordo de Navidad: lo elegiría el 43,1% de los españoles",
+   "p": 0.49,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Juanma Lorente, abogado laborista, alerta de \"consecuencias importantes\" al faltar tras el alta médica: \"Incorpórate a tu trabajo\"",
+   "p": 0.42,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Víctor Rodríguez: Ambición con criterio propio",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Merkur Dosniha: Innovación con compromiso responsable",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "¿Por qué no hay sorteo de la Lotería Nacional hoy, sábado 19 de diciembre? Esta es la nueva fecha",
+   "p": 0.62,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Sanidad estudia investigar una web por entregar presuntamente recetas de fármacos para adelgazar sin indicación",
+   "p": 0.29,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Las mejores películas internacionales de 2026",
+   "p": 0.99,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Las mejores películas españolas de 2026",
+   "p": 1.0,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Rafael Palacios, experto en ciberseguridad, explica los ciberataques en España: \"Esto es solo la primera ola, ahora viene la segunda\"",
+   "p": 0.35,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Por qué no hay sorteo de Lotería Nacional este sábado 19 de diciembre",
+   "p": 0.82,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "El perro muerto de Milei",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "¿Sabes a dónde va el dinero que te gastas en la Lotería de Navidad? Te lo contamos en un minuto",
+   "p": 0.64,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Enriquecimiento ambiental ‘low cost’: así puedes mejorar la vida de tu perro",
+   "p": 0.91,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Todo el mundo aprovecha ahora para hacerse con esta Kärcher: todo impoluto sin dejarte la espalda frotando",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Del más familiar al más Grinch: así vive la Navidad cada signo del Zodiaco",
+   "p": 0.92,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "No puedes decir adiós al 2026 sin haber visto estas películas",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Festejar la lectura",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Quiénes son los ‘Kidults’ y por qué se resisten a dejar de jugar",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "La túnica de la discordia: China cancela varios preestrenos de 'Dune 3'",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Bella y vacía Venecia",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "La polilla ‘Neopalpa donaldtrumpi’",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Pecad hasta caer muertos",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Cómo emprender con menos papeleo",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Emérito Quintana, gestor de Numantia: \"Hay que ser paranoico con los riesgos. ¿Seguros de vida? Igual gracias a la IA no morimos\"",
+   "p": 0.14,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Santiago Niño Becerra, economista: \"Durante 70 años ningún gobierno ha favorecido la construcción de vivienda pública en alquiler social\"",
+   "p": 0.1,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Ignacio, abogado: \"Muchos os pensáis que podéis pedir una excedencia de un año y luego una prórroga; es un error\"",
+   "p": 0.11,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "ondacero",
+   "titulo": "Qué puedes hacer para evitar que te hackeen: los consejos de un experto ante la oleada de ciberataques",
+   "p": 0.37,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "ondacero",
+   "titulo": "Onda Cero Podcast estrena 'El punto ciego', el videopodcast que te invita a mirar justo donde no deberías",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "ondacero",
+   "titulo": "De la polémica con el Gordo al éxito en ventas: así afronta Villamanín la Lotería de Navidad un año después",
+   "p": 0.81,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "antena3",
+   "titulo": "Cómo elegir el jamón esta Navidad: las claves para acertar y no pagar de más",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "antena3",
+   "titulo": "Matías Prats y la subida de los precios de la comida en Navidad: \"A más de uno se le pone cara de... besugo\"",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elmundo",
+   "titulo": "Emosido engañado",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elmundo",
+   "titulo": "Las mejores hipotecas sin mochila que hay en España: sin seguros ni domiciliación de nómina",
+   "p": 0.45,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elespanol",
+   "titulo": "¿Ha tocado alguna vez tu décimo? Descubre qué suerte ha tenido tu número antes de que cante el Gordo",
+   "p": 0.98,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elespanol",
+   "titulo": "Así han parasitado los narcos el Puerto de Valencia: 'Obama' abrió las puertas de la estiba al cártel de 'El Gordo' y 'El Nano'",
+   "p": 0.1,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "En 1771 los niños de San Ildefonso empezaron a cantar la lotería con el rey Carlos III: 213 años después, se escuchó la voz de la primera niña en la Lotería de Navidad",
+   "p": 0.56,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Masip resucita su obsesión con el Madrid: compara la expulsión de Cancelo con la patada de Bellingham al VAR",
+   "p": 0.93,
+   "motivo": "tema"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "¿Cuántas bolas hay en el Sorteo de la Lotería de Navidad 2026 y por qué hay dos bombos?",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Esta Navidad, déjate sorprender por estas exposiciones imprescindibles",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Vota en nuestra encuesta: ¿Debería Mourinho ceder a la presión de Endrick y dejarle salir del Real Madrid?",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "María López, experta en finanzas, sobre los gastos hormiga: “Pensamos mucho si algo cuesta 100 euros, pero no si gastamos 10 o 15 a lo largo del día”",
+   "p": 0.43,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Confirmado por la Ley de Propiedad Horizontal: tus vecinos te pueden multar por cantar villancicos en Navidad y el artículo 7.2 lo avala",
+   "p": 0.7,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "abc",
+   "titulo": "El Gordo se devalúa: en 1960 comprabas diez pisos; hoy, 50 metros en Madrid",
+   "p": 0.78,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Llega el sorteo de la lotería de Navidad: guía básica para no perderse nada",
+   "p": 0.92,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "abc",
+   "titulo": "El número que saldrá del Gordo, según la IA: «Equilibrado, fácil de recordar y poco habitual»",
+   "p": 0.86,
+   "motivo": "tema"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Este es el último día que puedes comprar décimos para la Lotería de Navidad",
+   "p": 0.75,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "abc",
+   "titulo": "El Gordo de la Lotería de Navidad se devalúa: en los 60 daba para diez pisos y ahora solo para 50 metros en Madrid",
+   "p": 0.84,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Tres denominaciones, un menú completo: cómo maridar tu mesa de Navidad con vinos de la Región de Murcia",
+   "p": 0.98,
+   "motivo": "tema"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Pan bendito, cruces y alfombras de flores: las tradiciones de Aragón que no te puedes perder",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "¿Un milagro en la Premier League? «Recé por primera vez. Al día siguiente, la lesión había desaparecido»",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Perrero",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Azaña y Cataluña",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Cómo seguir en directo el sorteo de la Lotería de Navidad 2026 por televisión, radio, internet y móvil",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La gesta olvidada: los andaluces Villalobos y Gaytán que adelantaron siglos a Cook",
+   "p": 0.83,
+   "motivo": "tema"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "El tamaño no importa",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "De la vida y la muerte",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La manera: rebelión en las yemas",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "`La víspera': ratas en el desván",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "`Ocio con dignidad': todo lo que perdimos con nuestra obsesión hiperproductiva",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Reloj de pastores para la Nochebuena (5)",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "P. Agustín López Kindler",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Jean-Christophe Mitterrand",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Oscargután o Yoli Tenacillas, algunos de los favoritos en la firma de 'El libro de los motes'",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Viejas postales",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Árdia cumple un año en el callejón de Puigcerdá: producto de mar, brasa y el arroz como nuevo eje de Nazario Cano",
+   "p": 0.92,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Crítica de 'Vengadores: Doomsday': ¿de verdad, pero de verdad es tan mala?",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Llega el 'Dunesday': la gran batalla de Hollywood ya tiene un claro vencedor",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "De Batman a Marvel: los actores que han cambiado de bando en el cine de superhéroes",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Así es el tepache, la bebida fermentada mexicana que la reina Letizia confesó que prepara en Zarzuela",
+   "p": 0.79,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "MasterChef Junior llega a Disney+ con un dardo a TVE: \"Estamos donde tenemos que estar\"",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Todos los premios de la Lotería de Navidad 2026: qué reparte exactamente el bombo y cuánto toca por décimo",
+   "p": 0.72,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Santiago Carbó, economista: \"Para quienes tengan hipoteca variable, 2027 puede ser un año menos favorable: no se prevén subidas de tipos como las de 2022 y 2023, pero sí cuotas más caras\"",
+   "p": 0.18,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Solsona, abogado: \"Cobrar el alquiler es compatible con la pensión de jubilación salvo los complementos a mínimos y las no contributivas ; las actividades artísticas son 100% compatibles\"",
+   "p": 0.29,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Ignacio de la Calzada, abogado: \"Si estás de baja por enfermedad común, la mutua puede hacerte un seguimiento y tienes la obligación de acudir a las revisiones, siempre que te avisen con una antelación mínima de cuatro días\"",
+   "p": 0.41,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Alberto Sanagustín, médico: \"Tu velocidad al caminar es casi una radiografía de tu estado general, si es ágil con más de 60 años, estás envejeciendo muy bien\"",
+   "p": 0.7,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "9:00H | 19 DIC 2026 | BOLETÍN",
+   "p": 0.12,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Cómo se elige a los niños de San Ildefonso que cantan la Lotería de Navidad cada 22 de diciembre: los requisitos que deben cumplir y cómo se preparan para el sorteo",
+   "p": 0.89,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "El campo bravo madrileño celebra su gran noche y premia a los mejores de 2026",
+   "p": 0.94,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "David Jiménez, abogado: \"Si no se demuestra que era un décimo compartido, quien lo cobra disfruta de la exención de 40.000 euros, pero al transferir el dinero al otro propietario, este tendrá que pagar el impuesto de donaciones\"",
+   "p": 0.59,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Cómo evitar pagar el impuesto de donaciones si te toca un décimo compartido en la Lotería de Navidad",
+   "p": 0.4,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Celta de Vigo-Atlético de Madrid: sigue en directo la rueda de prensa de Diego Pablo Simeone previa al partido de LaLiga",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Un ex del Atlético cuenta cómo rechazó al Real Madrid: «Sonaba como si me estuvieran haciendo un favor»",
+   "p": 0.92,
+   "motivo": "tema"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Belenes: nacimientos históricos y el viviente de San Lorenzo de El Escorial",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Bayona se lanza a una aventura de gigantes: dará vida a los personajes de 'Ataque a los titanes' en una película de acción real",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Susana Abaitua, en una etapa en la que puede elegir sus papeles, no busca el camino fácil: \"Me apetece empezar a tener miedo\"",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "The Beatles, a juicio por ‘Love me do’ 64 años después",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Miedo y asco en Cortylandia",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Villaroya reflexiona sobre su éxito en las redes, con saludo puño en alto incluido: \"Recuerda que eres mortal, la gloria es pasajera\"",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Reaccionarios y anuméricos",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Disponible el cuarto episodio de 'Cartas a La Pili: las mujeres que Franco no pudo silenciar'",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "El Ayuntamiento presenta ‘Naturaleza de Campoo’, un recorrido por la biodiversidad y los paisajes de la comarca",
+   "p": 0.84,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "“Ha sido un gran año y haremos un esfuerzo para terminar con el sabor de la victoria”",
+   "p": 0.9,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Baute canta un villancico junto a Ayuso en la Puerta del Sol y les llueven las mofas: \"El infierno debe sonar un poco así\"",
+   "p": 0.73,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "¿Cómo evitar estafas al comprar la Lotería de Navidad 2026 por internet?",
+   "p": 0.69,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Creatina Vitauthority desde 57,64 €: compara 2 modelos (diciembre de 2026) · Público",
+   "p": 0.35,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "lafuga",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Converse chuck taylor all star paisley pop Marrón precio: desde 71,99 € en 2 tiendas (diciembre de 2026)",
+   "p": 0.93,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Receta de sopa de escudella con galets rellenos",
+   "p": 0.67,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas de belleza y salud: hasta -89% (diciembre 2026) · página 3",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "- Diario Público",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Converse run star trainer low top Blanco precio: desde 67,25 € en 2 tiendas (diciembre de 2026)",
+   "p": 0.93,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "El nuevo piloto del equipo de Rossi quiere consejos de Marc Márquez: \"Vivir un mes con él\"",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Rafa Jódar recibe el premio a jugador revelación: \"Ha sido increíble\"",
+   "p": 0.98,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "\"Debilitan a Aprilia\": un expiloto explica la jugada de Ducati con el fichaje de Raúl Fernández",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Ducati se defiende de las críticas por no fichar a pilotos italianos: \"Para conseguir resultados...\"",
+   "p": 0.85,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "\"El Señor de los Anillos\" cumple 25 años: la película de fantasía de referencia con efectos visuales adelantados a su época",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Guía para proteger tus plantas del frío: trucos fáciles para que sobrevivan al invierno",
+   "p": 0.64,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Grandes cómics y novelas gráficas para regalar estas Navidades",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Cuidado con el bulo de que las bolas con números altos pesan y tocan más en la lotería de Navidad",
+   "p": 0.91,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "YaTDijo Steven Spielberg: \"De eso va el cine, de jugar con nuestras emociones y manipularlas\"",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "#YaTDijo… Steven🔷 \"De eso va el cine: de jugar con nuestras emociones y de manipularlas\"",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Con la Lotería de Navidad llegan también grandes libros...",
+   "p": 0.93,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Consentimiento de cookies",
+   "p": 1.0,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Palestinian-Israeli conflict - Dair El-Balah",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Primera edición de ‘papanoelada runners’ en Nigrán (Pontevedra)",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Sevilla - Racing | Estadísticas previas y alineaciones probables",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Paddy Power World Darts Championship in London",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Puigdemont visita Girona",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "FC Barcelona v Virtus Bologna - Euroleague 2026/2027",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Ungulados en Monfragüe",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "FC Barcelona Training and Press Conference - LaLiga EA Sports",
+   "p": 0.88,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Oscar Puente en el Comsité Autonómico",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Resultado Euromillones: comprobar número premiado hoy viernes 18 de diciembre de 2026",
+   "p": 0.48,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Comprobar Bonoloto: números premiados hoy viernes 18 de diciembre de 2026",
+   "p": 0.9,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Comprobar Cuponazo de la ONCE: número premiado hoy viernes 18 de diciembre de 2026",
+   "p": 0.86,
+   "motivo": "tema"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "'Pixelata', el proyecto de arte sostenible y colaboración vecinal que llena de color las calles de Carabanchel, Madrid",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "El punk celebra su 50 aniversario con un concierto de los 'Sex Pistols' en Londres",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Tomás Cobo, presidente de la Organización Médica Colegial, sobre 'Hi, Doctor': \"Hemos actuado desde que los pacientes han dicho que les han dado recetas sin mirarles\"",
+   "p": 0.54,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Antonio Ortiz, experto en ciberataques y seguridad: \"Los ataques son más baratos y salen rentables\"",
+   "p": 0.15,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "La viñeta de Javirroyo: \"Irte a una isla a las Seychelles para huir de la cena de navidad...\"",
+   "p": 0.91,
+   "motivo": "tema"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Marina Vollmann: \"Decir que soy disléxica no es malo; a mí me ha enriquecido, me hace sentir fuerte\"",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "¿Y qué hay de Bildu?",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Remigración, claro que sí",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Los desvaríos de Óscar López contra Vox",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "La vida solitaria de Tita Cervera y sus frentes abiertos",
+   "p": 0.86,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Los cocineros profesionales recomiendan desde ya la receta de cogollos rellenos de crema de salmón y gambas con la que arrasarás estas Navidades: lista en apenas 15 minutos",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Alicante, ¿Papá Noel o Reyes? ¿Vela o motor?",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Unas explicaciones sobre el AVE \"insuficientes\"",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Madrid se cuenta también a través de sus platos: del cocido de siempre al ramen de rabo de toro",
+   "p": 0.98,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Los sábados de Lomana: El lujo de dejar algunos días en blanco",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "La princesa Kalina de Bulgaria desvela cómo se encuentra de salud el rey Simeón",
+   "p": 0.75,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Sebastián La Rosa, médico experto en longevidad: \"Empezamos a perder entre un 3 y un 8 % de masa muscular por década a partir de los 30\"",
+   "p": 0.84,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Análisis de la INCAPTO Aura Duo: la superautomática que te invita a cambiar de café",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Justin Timberlake revela que sufrió abusos sexuales cuando tenía tres años: \"Recuerdo una sensación de profundo dolor\"",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Más de mil personas compartirán mesa soidaria esta Navidad",
+   "p": 0.78,
+   "motivo": "tema"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "La ilusión de Dolores y Manuela por aprender a los 80 años en la Fundació Marinao de Barcelona: \"Nunca es tarde\"",
+   "p": 0.79,
+   "motivo": "tema"
+  }
+ ],
+ "medios": [
+  {
+   "medio": "publico",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Apublico.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "lasexta",
+   "feeds": [
+    {
+     "url": "https://www.lasexta.com/rss/351410.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://www.lasexta.com/rss/351711.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alasexta.com%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 47,
+     "google_news": true
+    }
+   ],
+   "articulos": 83
+  },
+  {
+   "medio": "ser",
+   "feeds": [
+    {
+     "url": "https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml",
+     "ok": true,
+     "articulos": 25
+    }
+   ],
+   "articulos": 25
+  },
+  {
+   "medio": "rtve",
+   "feeds": [
+    {
+     "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+     "ok": true,
+     "articulos": 40
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Artve.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 43,
+     "google_news": true
+    }
+   ],
+   "articulos": 83
+  },
+  {
+   "medio": "elpais",
+   "feeds": [
+    {
+     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+     "ok": true,
+     "articulos": 133
+    }
+   ],
+   "articulos": 133
+  },
+  {
+   "medio": "elperiodico",
+   "feeds": [
+    {
+     "url": "https://www.elperiodico.com/es/rss/politica/rss.xml",
+     "ok": true,
+     "articulos": 49
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/internacional/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/economia/rss.xml",
+     "ok": true,
+     "articulos": 48
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/sociedad/rss.xml",
+     "ok": true,
+     "articulos": 49
+    }
+   ],
+   "articulos": 196
+  },
+  {
+   "medio": "eldiario",
+   "feeds": [
+    {
+     "url": "https://www.eldiario.es/rss/",
+     "ok": true,
+     "articulos": 88
+    }
+   ],
+   "articulos": 88
+  },
+  {
+   "medio": "20minutos",
+   "feeds": [
+    {
+     "url": "https://www.20minutos.es/rss/",
+     "ok": true,
+     "articulos": 169
+    }
+   ],
+   "articulos": 169
+  },
+  {
+   "medio": "lavanguardia",
+   "feeds": [
+    {
+     "url": "https://www.lavanguardia.com/rss/home.xml",
+     "ok": true,
+     "articulos": 105
+    }
+   ],
+   "articulos": 105
+  },
+  {
+   "medio": "europapress",
+   "feeds": [
+    {
+     "url": "https://www.europapress.es/rss/rss.aspx",
+     "ok": true,
+     "articulos": 9
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Aeuropapress.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 109
+  },
+  {
+   "medio": "telecinco",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Atelecinco.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 95,
+     "google_news": true
+    }
+   ],
+   "articulos": 95
+  },
+  {
+   "medio": "elconfidencial",
+   "feeds": [
+    {
+     "url": "https://rss.elconfidencial.com/espana/",
+     "ok": true,
+     "articulos": 12
+    },
+    {
+     "url": "https://rss.elconfidencial.com/mundo/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/economia/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/tecnologia/",
+     "ok": true,
+     "articulos": 15
+    }
+   ],
+   "articulos": 57
+  },
+  {
+   "medio": "ondacero",
+   "feeds": [
+    {
+     "url": "https://www.ondacero.es/rss/8286.xml",
+     "ok": true,
+     "articulos": 51
+    },
+    {
+     "url": "https://www.ondacero.es/rss/8145.xml",
+     "ok": true,
+     "articulos": 49
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "antena3",
+   "feeds": [
+    {
+     "url": "https://www.antena3.com/noticias/rss/4013050.xml",
+     "ok": true,
+     "articulos": 53
+    }
+   ],
+   "articulos": 53
+  },
+  {
+   "medio": "elmundo",
+   "feeds": [
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+     "ok": true,
+     "articulos": 19
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
+     "ok": true,
+     "articulos": 49
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml",
+     "ok": true,
+     "articulos": 56
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml",
+     "ok": true,
+     "articulos": 53
+    }
+   ],
+   "articulos": 177
+  },
+  {
+   "medio": "elespanol",
+   "feeds": [
+    {
+     "url": "https://www.elespanol.com/rss/",
+     "ok": true,
+     "articulos": 28
+    }
+   ],
+   "articulos": 28
+  },
+  {
+   "medio": "larazon",
+   "feeds": [
+    {
+     "url": "https://www.larazon.es/rss/portada.xml",
+     "ok": false,
+     "error": "HTTPError: HTTP Error 503: Service Unavailable"
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alarazon.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "okdiario",
+   "feeds": [
+    {
+     "url": "https://okdiario.com/feed",
+     "ok": true,
+     "articulos": 45
+    },
+    {
+     "url": "https://okdiario.com/espana/feed",
+     "ok": true,
+     "articulos": 21
+    },
+    {
+     "url": "https://okdiario.com/internacional/feed",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://okdiario.com/economia/feed",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 166
+  },
+  {
+   "medio": "abc",
+   "feeds": [
+    {
+     "url": "https://www.abc.es/rss/2.0/portada/",
+     "ok": true,
+     "articulos": 20
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/espana/",
+     "ok": true,
+     "articulos": 4
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/internacional/",
+     "ok": true,
+     "articulos": 25
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/economia/",
+     "ok": true,
+     "articulos": 25
+    }
+   ],
+   "articulos": 74
+  },
+  {
+   "medio": "eldebate",
+   "feeds": [
+    {
+     "url": "https://www.eldebate.com/rss/home.xml",
+     "ok": true,
+     "articulos": 103
+    }
+   ],
+   "articulos": 103
+  },
+  {
+   "medio": "libertaddigital",
+   "feeds": [
+    {
+     "url": "https://feeds2.feedburner.com/libertaddigital/portada",
+     "ok": true,
+     "articulos": 158
+    }
+   ],
+   "articulos": 158
+  },
+  {
+   "medio": "cope",
+   "feeds": [
+    {
+     "url": "https://www.cope.es/rss/actualidad.xml",
+     "ok": true,
+     "articulos": 113
+    },
+    {
+     "url": "https://www.cope.es/api/es/actualidad/news/rss.xml",
+     "ok": true,
+     "articulos": 20
+    }
+   ],
+   "articulos": 133
+  },
+  {
+   "medio": "maldita",
+   "feeds": [
+    {
+     "url": "https://maldita.es/feed/",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 50
+  },
+  {
+   "medio": "newtral",
+   "feeds": [
+    {
+     "url": "https://www.newtral.es/feed/",
+     "ok": true,
+     "articulos": 10
+    }
+   ],
+   "articulos": 10
+  },
+  {
+   "medio": "efeverifica",
+   "feeds": [
+    {
+     "url": "https://verifica.efe.com/feed/",
+     "ok": true,
+     "articulos": 30
+    }
+   ],
+   "articulos": 30
+  }
+ ]
+}
