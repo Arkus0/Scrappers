@@ -1,0 +1,1244 @@
+{
+ "generado": "2026-12-26T15:17+00:00",
+ "articulos": 1814,
+ "historias": 1027,
+ "varios_medios": 241,
+ "descartados": {
+  "sección de opinión u ocio": 272,
+  "parece opinión u ocio": 47,
+  "pieza de servicio": 70,
+  "deportes o gente": 21
+ },
+ "avisos": {
+  "activado": false
+ },
+ "google_news": {
+  "resueltos_ahora": 149,
+  "fallidos": 1,
+  "sin_resolver": 359,
+  "de_cache": 77
+ },
+ "lista_descartados": [
+  {
+   "medio": "lasexta",
+   "titulo": "JK Rowling defiende la serie de Harry Potter y carga contra las películas mientras vuelve el debate sobre su transfobia: \"Esta vez lo hemos hecho bien\"",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "La nueva serie de Harry Potter ya es una realidad: consulta cuándo y dónde ver todos los episodios",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Cifras con letras: algunos de los mejores libros de economía de 2026",
+   "p": 0.71,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "De Zululandia a Kafiristán: homenaje con casaca roja y salacot a Michael Caine",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Los siete libros de la semana: una novela odiada por los nazis y dos museos inventados, la pinacoteca ideal de Rafael Argullol y la galería del horror de Galo Ghigliotto",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Adiós al ‘Trampantojo’ de Max",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Cascadas melódicas que detienen el tiempo",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Estibaliz Díaz, experta en anguilas: “No me comería una cazuela de angulas, hago caso a la ciencia”",
+   "p": 0.84,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Pedro (50 años), fontanero: \"La gente acepta pagar 1.000 euros por un móvil pero ve caro pagar 200 a un fontanero\"",
+   "p": 0.22,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Consejos para reducir el gasto esta Navidad: \"Evita los créditos y las tarjetas revolving\"",
+   "p": 0.05,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "¿Por qué no hay sorteo de la Lotería Nacional hoy, sábado 26 de diciembre? Esta es la nueva fecha",
+   "p": 0.53,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Mario Sandoval, cocinero: \"Madrid es el Silicon Valley de la gastronomía\"",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Nanni Moretti: \"No es casual que en un tiempo tan cargado de odio yo haya hecho una película de amor\"",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Las mejores protestas educativas de 2026: 10 en Culpa, Creatividad y Resistencia",
+   "p": 0.25,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "‘Jumanji: Mundo abierto’ concluye la única saga nostálgica que ha mantenido cierta personalidad creativa en los últimos años",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Por qué no hay sorteo de Lotería Nacional este sábado 26 de diciembre",
+   "p": 0.6,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Andrés Millán, abogado, señala el impuesto más injusto en España: \"Es lo que más esfuerzo cuesta\"",
+   "p": 0.13,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Seis mujeres que han cambiado las reglas del juego en 2026",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "La Lotería del Niño reduce el dinero de sus premios: así quedan las cuantías",
+   "p": 0.55,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Maine coon, siberiano y bosque de Noruega: cómo distinguir a tres de los grandes gatos domésticos",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Doma clásica: la ciencia propone dar más importancia a las señales de malestar de los caballos",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Esta aspiradora limpia y se limpia: es la rival 'low cost' de Dyson de marca española",
+   "p": 0.88,
+   "motivo": "tema"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Si piensas pasarte a una moto, mejor eléctrica: ahorras a largo plazo y, con este precio, también al comprarla",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Foment y Mercadona",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Paula Badosa aprovecha su mensaje navideño para denunciar la hostilidad que sufren las deportistas en Internet",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "La pinacoteca del Cultura/s",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Buena cosecha de villancicos y antivillancicos",
+   "p": 0.99,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "“Me interpela mucho la belleza en un mundo que la necesita”",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Vinícius cambia de look por Navidad",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Josep Soler, economista y cofundador de EFPA: \"Globalmente se ahorra, pero se hace muy mal. Necesitamos cambiar la mentalidad y transformar el ahorro en inversión\"",
+   "p": 0.05,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "José Antonio Bernáldez, abogado: \"Una aportación al plan de pensiones antes del 31 de diciembre te reduce la cuota, se lo decimos al cliente y no lo hace\"",
+   "p": 0.08,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Arancha Hernández, abogada: \"Si tengo un justificante de que no he ido al trabajo porque me encuentro mal me pueden hacer recuperar el día, por eso se necesita la baja médica\"",
+   "p": 0.32,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Cristina Santiago Lista, abogada: “Si el INSS calcula mal tu pensión, tienes 30 días hábiles para reclamar”",
+   "p": 0.13,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Ana Gómez, abogada laboralista: “Si te despiden por la enfermedad de un familiar, el despido es nulo”",
+   "p": 0.19,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Natalia de Santiago, experta en finanzas: “Yo no soy contraria a los gastos hormiga. Si a ti te hace feliz tu café, tampoco hay que quitárselo”",
+   "p": 0.44,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "El «reto» de Dumfries con su suplencia en el Real Madrid: «Me gustaría jugar más»",
+   "p": 0.88,
+   "motivo": "tema"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Andrés Millán, abogado, advierte de que cada ingreso en la cuenta de ahorro de un hijo puede considerarse una donación: «Es con cada ingreso»",
+   "p": 0.11,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Miguel Benito, abogado, sobre las bajas laborales: «Van a cambiar para siempre a partir del 1 de diciembre con el nuevo decreto ley»",
+   "p": 0.07,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Sintonizar con lo que nos une",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "José Ignacio Olazábal (GWM): «Hoy las marcas chinas llegan con productos a la altura de cualquier coche europeo»",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Los mejores médicos de España en 2026, según Forbes",
+   "p": 0.67,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Las 5 películas de Clint Eastwood que te recomienda El Debate para ver este fin de semana",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Hambre de Patria",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La mula y las mandarinas",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Tras el desencantamiento",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Navidad: La paradoja de Chesterton",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "'¿Yo?': la muerte es sueño",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "'Yerma': autorretrato con máscara",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "'El método Eastwood': estos son sus secretos para una interpretación genuina",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Clint Eastwood, el libertario incontrolable que desesperó al Hollywood bienpensante",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "'Nuestros maravillosos aliados': cuando el cine de los 80 huía del cinismo actual",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "A'Kangas by Urrechu: culto a la brasa, la temporada y el producto",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "El Gordo, el impuesto de los tontos",
+   "p": 0.31,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Música y Letra: Especial Navidad",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Crítica de 'Puedes verlo todo': la inquietante mentira de Elizabeth Holmes y Nathan Fielder",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "La sobrecarga de partidos golpea económicamente al fútbol: 3.450 millones en lesiones",
+   "p": 0.69,
+   "motivo": "tema"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Orta, asesor fiscal: \"Puede interesar comprar casa antes de enero porque el valor de referencia catastral suele actualizarse a principios de año. Si sube, pueden aumentar los impuestos\"",
+   "p": 0.18,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "Quevedo actuará en el carnaval de Las Palmas de Gran Canaria y en el de Santa Cruz de Tenerife",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Gambas, langostinos y otros mariscos de Navidad: cuáles pueden comer los perros y los gatos y cuáles no",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Tierra de gigantes",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Del asfalto al cole: diez prendas Nike rebajadas en Amazon para acertar con el regalo de Reyes",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Cinco zapatillas Asics rebajadas en Amazon para correr la San Silvestre y estrenar el año en forma",
+   "p": 0.8,
+   "motivo": "tema"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Calderón elogia su nueva vida en los Cavaliers y no descarta seguir creciendo en la NBA: \"Nunca sabes qué pasará...\"",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Adiós, pelusas: ropa como nueva en segundos con un aparato que vas a querer como si fuera de tu familia",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Buenas intenciones y 82 estrenos en rojo y verde: la imparable industria del cine navideño",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Las 10 películas navideñas más taquilleras de la historia",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Hace 100 años en El Debate: cuando España estrenaba el cine para niños con una película de Peter Pan",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Tapar agujeros",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Sexta victoria consecutiva de Irene Pelayo en la tradicional carrera de Nochebuena de Polanco",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Malestares masculinos y feminismo",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Cudy Switch Gigabit de 8 Puertos precio: desde 38,40 € · Público",
+   "p": 0.89,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Marvel vs Capcom Infinite PS4 precio: desde 59,90 € · Público",
+   "p": 0.74,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Sanex Natur Protect Antimanchas Blancas precio: desde 3,39 € · Público",
+   "p": 0.74,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Shiseido ColorGel LipBalm precio: desde 21,50 € en 4 tiendas · Público",
+   "p": 0.83,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Sillas gaming desde 17,05 €: compara 113 modelos (diciembre de 2026) · página 4 · Público",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "L'Oréal Color Riche Nudes of Worth precio: desde 9,24 € · Público",
+   "p": 0.96,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Call Of Duty: Vanguard PS5 precio: desde 69,90 € · Público",
+   "p": 0.58,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Beter Yummy Lip Oil precio: desde 1,95 € en 2 tiendas · Público",
+   "p": 0.83,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Evax FINA y SEGURA Normal Alas precio: desde 1,50 € · Público",
+   "p": 0.56,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Yves Saint Laurent La Nuit de L'Homme precio: desde 62,50 €",
+   "p": 0.67,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Ventilador Sobremesa Urbel precio: desde 55,41 € · Público",
+   "p": 0.6,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Process of Elimination PS4 precio: desde 29,90 € · Público",
+   "p": 0.26,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "L'Oréal Infalible L'Oréal Labial 24h precio: desde 9,99 € · Público",
+   "p": 0.78,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rabanne Fame Eau de Parfum precio: desde 79,95 €",
+   "p": 0.92,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Street Fighter 6 Edición Lenticular precio: desde 47,90 € · Público",
+   "p": 0.78,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Sonic X Shadow Generations PS4 precio: desde 36,90 € · Público",
+   "p": 0.57,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Playstation Pathfinder: Wrath precio: desde 49,90 € · Público",
+   "p": 0.78,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Cuidado facial desde 0,45 €: compara 4715 modelos (diciembre de 2026) · página 131 · Público",
+   "p": 0.82,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas en pedales: hasta -56% (diciembre 2026)",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Akunadecor - Ventilador precio: desde 110,10 € · Público",
+   "p": 0.61,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Ventilador De Techo Con Luz precio: desde 89,78 € · Público",
+   "p": 0.51,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Sonifer Emisor Termico Orbegozo precio: desde 187,34 € · Público",
+   "p": 0.22,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Nike Night Mode Man 30 ml N / A precio: desde 2,98 €",
+   "p": 0.96,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Gigabyte Gaming 360 Ice Argb Blanco precio: desde 101,60 € · Público",
+   "p": 0.69,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Lancaster Vapo125 Eau de toilette precio: desde 19,95 €",
+   "p": 0.68,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rochas Parfums Rochas Eau De Toilette precio: desde 56,95 € · Público",
+   "p": 0.77,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Wet N Wild Color Icon Perfilador precio: desde 2,48 € · Público",
+   "p": 0.83,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Beter Delineador de Labios precio: desde 3,65 € en 6 tiendas · Público",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Boucheron Femme eau de parfum 100 ml precio: desde 31,94 €",
+   "p": 0.85,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Hogwarts Legacy PS4 precio: desde 19,90 € en 3 tiendas · Público",
+   "p": 0.89,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Ventilador De Pie Persa precio: desde 49,61 € · Público",
+   "p": 0.6,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Cocina Cofan desde 20,40 €: compara 2 modelos (diciembre de 2026) · Público",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Chanel CHANCE Eau De Toilette precio: desde 59,95 € · Público",
+   "p": 0.75,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Frozen II Colonia Corporal 200 ml precio: desde 5,50 €",
+   "p": 0.49,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Ventilador De Techo Con Luz precio: desde 162,88 € · Público",
+   "p": 0.48,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Ventilador Dc Tridente 59w precio: desde 50,48 € · Público",
+   "p": 0.49,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Cartier ¡20% DTO! Pasha Parfum Cartier precio: desde 75,72 €",
+   "p": 0.63,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Armani Code Eau de toilette precio: desde 46,95 € · Público",
+   "p": 0.57,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos de PS5 Wakkap desde 20,90 €: compara 76 juegos (diciembre de 2026) · Público",
+   "p": 0.85,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Dolce & Gabbana K Intense precio: desde 49,89 € en 7 tiendas · Público",
+   "p": 0.88,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "TP-Link 10/100/1000 4 Sfp 10G 1 precio: desde 300,48 € · Público",
+   "p": 0.39,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas Esdemarca en accesorios para mujer: hasta -59% (diciembre 2026)",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Awaken Astral Blade Tania's Edition precio: desde 29,90 € · Público",
+   "p": 0.91,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "De portada robada de un disco a camiseta de Robert Pattinson: el salto de Las Petunias a Coachella",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "El icono del tenis que señala el gran punto débil de Federer: \"Si le tirabas una bola a...\"",
+   "p": 0.96,
+   "motivo": "tema"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Un viaje al pasado a través de los sabores: recetas que nos devuelven a quienes ya no están",
+   "p": 0.99,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "¿Es posible no caer en el consumismo en Navidad? Consejos para unas fiestas más pausadas y ecológicas",
+   "p": 0.55,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "rtve",
+   "titulo": "Luces, ganchillo y villancicos, los pueblos despliegan sus galas en Navidad: \"El mayor regalo sería la vuelta de los niños\"",
+   "p": 0.7,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Boxing Day meets",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Primera etapa de The Tall Ships Races 2027.",
+   "p": 0.93,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Muere con 28 años el velocista sudafricano Clarence Munyai",
+   "p": 0.81,
+   "motivo": "tema"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Nombres inspirados en la mitología griega que siguen utilizándose miles de años después",
+   "p": 0.8,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Esta es, para mí, una de las mejores series policíacas de toda la historia: tiene 3 temporadas y está en Prime Video",
+   "p": 0.97,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Daniel Lacalle, economista, alerta de la deuda pública y los agujeros de la Seguridad Social y RTVE: las cifras que preocupan al experto",
+   "p": 0.23,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "De las hermanas Osborne a Nuria Roca o Eva González en deportivas: así de fashion han pasado la Navidad las famosas",
+   "p": 0.97,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "5 ideas de looks con pantalones de cuero para no pasar frío y vestir con estilo",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Esta es, para mí, una de las mejores series de espías de los últimos años: 6 temporadas, 75 episodios y un 96 % en Rotten Tomatoes",
+   "p": 0.93,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Bonoloto: Comprueba el resultado del sorteo de hoy, viernes 25 de diciembre de 2026",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Un librero llamado George Orwell",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Cuponazo de la ONCE: resultado de hoy, viernes 25 de diciembre de 2026",
+   "p": 0.83,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Lo que la política penitenciaria elude",
+   "p": 0.76,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "El submarino: ¿Quién quiere a Rufián?",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "'Reacher' ya tiene rival y no lo conoces: Netflix esconde una serie que reemplaza a la joya de Prime Video",
+   "p": 0.81,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas en camisetas: hasta -90% (diciembre 2026) · página 81",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas en camisetas: hasta -61% (diciembre 2026) · página 4",
+   "p": 0.91,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas en camisas y blusas para hombre: hasta -70% (diciembre 2026) · página 5",
+   "p": 0.81,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas Pikolinos en otros: hasta -50% (diciembre 2026) · Público",
+   "p": 0.76,
+   "motivo": "tema"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "'Soft masculinity', la evolución de la metrosexualidad que es tendencia entre los jóvenes: su origen en el K-pop y su reflejo en las series",
+   "p": 0.98,
+   "motivo": "clasificador"
+  }
+ ],
+ "medios": [
+  {
+   "medio": "publico",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Apublico.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "lasexta",
+   "feeds": [
+    {
+     "url": "https://www.lasexta.com/rss/351410.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://www.lasexta.com/rss/351711.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alasexta.com%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 44,
+     "google_news": true
+    }
+   ],
+   "articulos": 80
+  },
+  {
+   "medio": "ser",
+   "feeds": [
+    {
+     "url": "https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml",
+     "ok": true,
+     "articulos": 14
+    }
+   ],
+   "articulos": 14
+  },
+  {
+   "medio": "rtve",
+   "feeds": [
+    {
+     "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+     "ok": true,
+     "articulos": 40
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Artve.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 28,
+     "google_news": true
+    }
+   ],
+   "articulos": 68
+  },
+  {
+   "medio": "elpais",
+   "feeds": [
+    {
+     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+     "ok": true,
+     "articulos": 115
+    }
+   ],
+   "articulos": 115
+  },
+  {
+   "medio": "elperiodico",
+   "feeds": [
+    {
+     "url": "https://www.elperiodico.com/es/rss/politica/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/internacional/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/economia/rss.xml",
+     "ok": true,
+     "articulos": 49
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/sociedad/rss.xml",
+     "ok": true,
+     "articulos": 49
+    }
+   ],
+   "articulos": 198
+  },
+  {
+   "medio": "eldiario",
+   "feeds": [
+    {
+     "url": "https://www.eldiario.es/rss/",
+     "ok": true,
+     "articulos": 79
+    }
+   ],
+   "articulos": 79
+  },
+  {
+   "medio": "20minutos",
+   "feeds": [
+    {
+     "url": "https://www.20minutos.es/rss/",
+     "ok": true,
+     "articulos": 150
+    }
+   ],
+   "articulos": 150
+  },
+  {
+   "medio": "lavanguardia",
+   "feeds": [
+    {
+     "url": "https://www.lavanguardia.com/rss/home.xml",
+     "ok": true,
+     "articulos": 95
+    }
+   ],
+   "articulos": 95
+  },
+  {
+   "medio": "europapress",
+   "feeds": [
+    {
+     "url": "https://www.europapress.es/rss/rss.aspx",
+     "ok": true,
+     "articulos": 8
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Aeuropapress.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 108
+  },
+  {
+   "medio": "telecinco",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Atelecinco.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 39,
+     "google_news": true
+    }
+   ],
+   "articulos": 39
+  },
+  {
+   "medio": "elconfidencial",
+   "feeds": [
+    {
+     "url": "https://rss.elconfidencial.com/espana/",
+     "ok": true,
+     "articulos": 9
+    },
+    {
+     "url": "https://rss.elconfidencial.com/mundo/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/economia/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/tecnologia/",
+     "ok": true,
+     "articulos": 15
+    }
+   ],
+   "articulos": 54
+  },
+  {
+   "medio": "ondacero",
+   "feeds": [
+    {
+     "url": "https://www.ondacero.es/rss/8286.xml",
+     "ok": true,
+     "articulos": 51
+    },
+    {
+     "url": "https://www.ondacero.es/rss/8145.xml",
+     "ok": true,
+     "articulos": 57
+    }
+   ],
+   "articulos": 108
+  },
+  {
+   "medio": "antena3",
+   "feeds": [
+    {
+     "url": "https://www.antena3.com/noticias/rss/4013050.xml",
+     "ok": true,
+     "articulos": 46
+    }
+   ],
+   "articulos": 46
+  },
+  {
+   "medio": "elmundo",
+   "feeds": [
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+     "ok": true,
+     "articulos": 20
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
+     "ok": true,
+     "articulos": 47
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml",
+     "ok": true,
+     "articulos": 51
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml",
+     "ok": true,
+     "articulos": 56
+    }
+   ],
+   "articulos": 174
+  },
+  {
+   "medio": "elespanol",
+   "feeds": [
+    {
+     "url": "https://www.elespanol.com/rss/",
+     "ok": true,
+     "articulos": 30
+    }
+   ],
+   "articulos": 30
+  },
+  {
+   "medio": "larazon",
+   "feeds": [
+    {
+     "url": "https://www.larazon.es/rss/portada.xml",
+     "ok": false,
+     "error": "HTTPError: HTTP Error 503: Service Unavailable"
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alarazon.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "okdiario",
+   "feeds": [
+    {
+     "url": "https://okdiario.com/feed",
+     "ok": true,
+     "articulos": 47
+    },
+    {
+     "url": "https://okdiario.com/espana/feed",
+     "ok": true,
+     "articulos": 27
+    },
+    {
+     "url": "https://okdiario.com/internacional/feed",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://okdiario.com/economia/feed",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 174
+  },
+  {
+   "medio": "abc",
+   "feeds": [
+    {
+     "url": "https://www.abc.es/rss/2.0/portada/",
+     "ok": true,
+     "articulos": 21
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/espana/",
+     "ok": true,
+     "articulos": 5
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/internacional/",
+     "ok": true,
+     "articulos": 25
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/economia/",
+     "ok": true,
+     "articulos": 25
+    }
+   ],
+   "articulos": 76
+  },
+  {
+   "medio": "eldebate",
+   "feeds": [
+    {
+     "url": "https://www.eldebate.com/rss/home.xml",
+     "ok": true,
+     "articulos": 94
+    }
+   ],
+   "articulos": 94
+  },
+  {
+   "medio": "libertaddigital",
+   "feeds": [
+    {
+     "url": "https://feeds2.feedburner.com/libertaddigital/portada",
+     "ok": true,
+     "articulos": 141
+    }
+   ],
+   "articulos": 141
+  },
+  {
+   "medio": "cope",
+   "feeds": [
+    {
+     "url": "https://www.cope.es/rss/actualidad.xml",
+     "ok": true,
+     "articulos": 113
+    },
+    {
+     "url": "https://www.cope.es/api/es/actualidad/news/rss.xml",
+     "ok": true,
+     "articulos": 20
+    }
+   ],
+   "articulos": 133
+  },
+  {
+   "medio": "maldita",
+   "feeds": [
+    {
+     "url": "https://maldita.es/feed/",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 50
+  },
+  {
+   "medio": "newtral",
+   "feeds": [
+    {
+     "url": "https://www.newtral.es/feed/",
+     "ok": true,
+     "articulos": 10
+    }
+   ],
+   "articulos": 10
+  },
+  {
+   "medio": "efeverifica",
+   "feeds": [
+    {
+     "url": "https://verifica.efe.com/feed/",
+     "ok": true,
+     "articulos": 30
+    }
+   ],
+   "articulos": 30
+  }
+ ]
+}
