@@ -1,0 +1,1340 @@
+{
+ "generado": "2027-01-02T14:50+00:00",
+ "articulos": 1926,
+ "historias": 999,
+ "varios_medios": 237,
+ "descartados": {
+  "sección de opinión u ocio": 256,
+  "parece opinión u ocio": 79,
+  "deportes o gente": 22,
+  "pieza de servicio": 53
+ },
+ "avisos": {
+  "activado": false
+ },
+ "google_news": {
+  "resueltos_ahora": 147,
+  "fallidos": 3,
+  "sin_resolver": 367,
+  "de_cache": 59
+ },
+ "lista_descartados": [
+  {
+   "medio": "lasexta",
+   "titulo": "El mundo de la cultura y la política, consternado tras la muerte de Raúl Cimas, \"uno de los mayores talentos del humor\": \"Gracias por regalarnos tanto ingenio\"",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Raúl Cimas, el legado del 'ilustre ignorante' con 'poquita fe' que revolucionó el humor con 'La hora Chanante' y 'El Club de la Comedia'",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Bordalás: \"La victoria del año pasado ante el Real Madrid fue muy bonita, pero ya forma parte de la historia\"",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Rayo Vallecano - Atlético de Madrid, en directo: el partido de la jornada 18 de LaLiga EA Sports, en vivo",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Rafa Benítez vuelve a la Premier League",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Entretenimiento",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Mourinho: \"Los partidos que hemos perdido, los hemos perdido por errores del árbitro o del VAR\"",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Mourinho: \"No conozco mucho a JJ Gabriel. Si es mejor que Diomande y Vinicius, jugará sin problema\"",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Todo el mundo quería ser amigo de Cimas",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Javier Fesser, cineasta: “Cuanto más sufren los personajes, mejor lo pasa el espectador”",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Microagenda de gener: el mes dels propòsits, també culturals",
+   "p": 0.82,
+   "motivo": "tema"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Los seis libros de la semana: la eterna batalla entre Esparta y Atenas y la explosión cultural (y festiva) en la Alemania de entreguerras",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Jane Austen no necesita que la expliquen",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "‘Sinfonía Goya’, un mapa sinfónico de notas y silencios",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Cristian Mungiu: “Vemos demasiadas historias que solo están ahí para confirmarte que estás del lado correcto”",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "“Si no sabes tocar, coges una botella de anís”: por qué nos lanzamos a cantar villancicos en Navidad",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Seis claves y un ‘bonus track’ de la NBA en el primer tercio de la temporada",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "‘Primetime’: Robert Pattinson busca el Oscar, y se lo merece con este oscuro cazador televisivo de pederastas",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Weimar, a escena",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Salvador Orellana, electricista, sobre la nueva normativa: \"Tenemos que instalar un protector de sobretensiones en el cuadro eléctrico\"",
+   "p": 0.24,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elperiodico",
+   "titulo": "Cómo multiplicar tus vacaciones en Barcelona en 2027: los mejores puentes para librar más días pidiendo menos",
+   "p": 0.7,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldiario",
+   "titulo": "El concierto de la Filarmónica de Viena visto desde ojos profanos",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Por qué no hay sorteo de Lotería Nacional hoy sábado 2 de enero",
+   "p": 0.65,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Un décimo premiado devorado por ratones: una de las anécdotas más increíbles de la historia de la Lotería del Niño",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Así quedan las cuantías de los premios de Lotería del Niño tras los cambios de este año",
+   "p": 0.6,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Euromillones deja un nuevo millonario en España y el bote sube a 37 millones",
+   "p": 0.43,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Tu nombre puede viajar hasta Titán, la mayor luna de Saturno: así puedes apuntarte a la misión Dragonfly",
+   "p": 0.49,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Comprobar Bonoloto: resultados de hoy, viernes 1 de enero",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Comprobar Euromillones: resultados de hoy, 1 de enero",
+   "p": 0.59,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "Ahora LIDL te pone a prueba: siempre es la varita quien escoge al mago, ¿serás capaz de elegir la tuya?",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "20minutos",
+   "titulo": "El sérum nocturno de Kérastase que arrasa en ventas: hasta 8 horas de nutrición intensiva mientras descansas",
+   "p": 0.77,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Adiós a Raúl Cimas, nuestro gigante de la comedia",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Los grandes conciertos del 2027: el Estadi Olímpic bate récords a golpe de giras globales",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Veinte placeres culpables para el 2027",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Buenos deseos para el Año Nuevo",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "La leyenda artúrica según John Steinbeck",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Una gran novela de amor lésbico",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Cine “a la rumana”: 20 años de esplendor",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Santiago Niño Becerra, economista: \"La pensión es un ingreso para el pensionista, pero se ha convertido en un soporte financiero para la familia\"",
+   "p": 0.13,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "elconfidencial",
+   "titulo": "Santiago Niño Becerra, economista: “La única forma de resolver el problema de la vivienda que hay en España es que haya vivienda social en alquiler y con un periodo de protección de 99 años”",
+   "p": 0.1,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "ondacero",
+   "titulo": "Atresmedia vuelve a hacer historia y lidera las campanadas con Cristina Pedroche y Alberto Chicote",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "ondacero",
+   "titulo": "Más de 50 llamadas y tres palabras para ganar 100.000 euros: así fue el momento más inesperado de las Campanadas de Pedroche y Chicote",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "antena3",
+   "titulo": "Atresmedia vuelve a hacer historia y lidera la retransmisión de las Campanadas",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elmundo",
+   "titulo": "El 2027, sin filtro",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elespanol",
+   "titulo": "Pepón Nieto, actor: \"El escenario es mi espacio de seguridad y donde me siento más libre\"",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Trent sufre una lesión en el sóleo y estará tres semanas de baja",
+   "p": 0.87,
+   "motivo": "tema"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Así pasó Mbappé la Nochevieja: Ester Expósito, Pedro Almodovar y Javier Ambrossi",
+   "p": 0.88,
+   "motivo": "tema"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Roscón de Reyes 2027: los mejores de España y del supermercado",
+   "p": 0.79,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "Quién es Jorge Cestero, el ‘fichaje’ de invierno de Mourinho",
+   "p": 0.91,
+   "motivo": "tema"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Las hermanas Llanos rompen un silencio de una década",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Ferran Font, experto en vivienda, explica qué pasará con los precios en 2027 en España: «Mientras la oferta no consiga responder a la demanda, será difícil que se produzcan ajustes»",
+   "p": 0.17,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "«Mi primer trabajo fue en una ferretería»: el monólogo de Raúl Cimas que revela su forma de hacer humor",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "¿Sabes escribir bien los puntos suspensivos?",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "El canal de televisión que recupera 'Cheers', la mítica serie de los 80",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "De la caza de las aves",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La respuesta de la inteligencia artificial cuando le preguntas qué número saldrá en la Lotería del Niño",
+   "p": 0.6,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "The Strokes, Hombres G, Duncan Dhu, Harry Styles o Karol G: los grandes conciertos que llegan a Madrid en 2027",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "De 'The Pitt' a 'El problema de los tres cuerpos': los estrenos de series que llegan a las plataformas",
+   "p": 0.94,
+   "motivo": "tema"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La estafa de las buenas intenciones",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "La otra orilla de enero",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Tolkien: el niño que soñó con la esperanza",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Dosis diaria",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "'Una extraña velada': novela, o quizás ensayo, de ensueño y miedo",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Frente a la desconfianza actual",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Carlos Echevarría",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Cuba y el socialismo perfecto",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Medir la desigualdad es imposible",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Paco Rabal, el hombre detrás del mito: una vida de cine, humildad y pasión",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Crítica de 'Ink': el origen del periodismo amarillo y el sensacionalismo según Danny Boyle",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Ernesto Alterio: \"Los espectadores somos malos: queremos sangre, queremos circo romano\"",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Las películas que debes ver (y las que no) para cerrar el año en Par Impar",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "La envidia igualitaria: el nefasto legado cultural que deja la economía de Sánchez",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Música y Letra: Especial Año Nuevo con Beethoven, Kraus y Yepes",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Los mejores looks de las Campanadas: alta costura, guiños locales y sastrería de autor",
+   "p": 0.96,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "libertaddigital",
+   "titulo": "Los secretos del vestido de Pedroche: luces LED, 250 metros de fibra óptica y un emotivo mensaje",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Juanma Lorente, abogado laboralista: \"Tu convenio puede mejorar los permisos, pero la empresa nunca puede darte menos días\"",
+   "p": 0.15,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Salvador Orellana, electricista: \"El método seguro para conectar tu móvil a cargar es enchufar primero en la pared y después el teléfono para evitar meterle un pico de tensión a tu batería\"",
+   "p": 0.28,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "cope",
+   "titulo": "Aurelio Rojas, cardiólogo: \"Lo que muchas veces pensamos que es ansiedad también puede ser una arritmia\"",
+   "p": 0.57,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "okdiario",
+   "titulo": "¿Quién es el director del concierto de Año Nuevo de Viena 2027? Todo sobre Tugan Sokhiev",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Alice Wonder: \"Yo volvería a Eurovisión sacando una bandera de Palestina\"",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "elpais",
+   "titulo": "Lorca y la Generación del 27: el teatro del futuro lo soñaron los poetas",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "abc",
+   "titulo": "Roscón de Reyes casero y muy esponjoso",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "lavanguardia",
+   "titulo": "Cuba y el espejo catalán",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "ser",
+   "titulo": "Chus Mateo, sin límites con España para el Mundial de Catar 2027: \"¿Por qué no vamos a soñar?\"",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "eldebate",
+   "titulo": "Sánchez estira la farsa hasta el final y se equipara a Azaña: las diferencias entre un lego y un intelectual",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "El director",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "El regatista cántabro Diego Botín recibe la medalla de oro al Mérito Deportivo",
+   "p": 0.9,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "La Puerta del Sol, un clásico de cocina casera y sabor a Cantabria en pleno corazón histórico de Liérganes",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Las 20 citas musicales imprescindibles de 2027",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Los patriotas de Trump",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Me da por países",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Simon Boccanegra en el Real: el implacable peso de la soledad",
+   "p": 0.95,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "In Sound Mind Nintendo Switch precio: desde 19,90 € · Público",
+   "p": 0.81,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Witchspire PC precio: Steam Key desde 12,99 € · Público",
+   "p": 0.81,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Teenage Mutant Ninja Turtles precio: Steam Key desde 3,68 € · Público",
+   "p": 0.8,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas PUMA en pantalones para mujer: hasta -32% (enero 2027)",
+   "p": 0.76,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "restaurant",
+   "p": 1.0,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Destiny 2 - The Collection precio: Steam Key desde 14,64 € · Público",
+   "p": 0.82,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "The Sims 4 precio: CD Key desde 5,55 € (enero de 2027) · Público",
+   "p": 0.68,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Oman Luxury Overdose 100 ml precio: desde 192 € en 2 tiendas · Público",
+   "p": 0.66,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos y keys de PC baratos desde 0,08 €: compara 25.416 juegos (enero de 2027) · página 706",
+   "p": 0.72,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos indie baratos desde 0,08 €: compara 10.572 juegos (enero de 2027) · página 294 · Público",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Cocido montañés, carnes a la plancha y cabrito al horno en el clásico Casa Germán de Matienzo",
+   "p": 0.83,
+   "motivo": "tema"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Hugo Boss BOSS MA VIE eau de parfum precio: desde 31,03 € · Público",
+   "p": 0.97,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Lumini PC precio: Steam Key desde 1,70 € (enero de 2027) · Público",
+   "p": 0.67,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos indie baratos desde 0,08 €: compara 10.491 juegos (enero de 2027) · página 291 · Público",
+   "p": 0.88,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Daewoo Termostato Regulable 1800W precio: desde 23,90 € · Público",
+   "p": 0.64,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Möbius Front '83 PC precio: Steam Key desde 0,40 € · Público",
+   "p": 0.79,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Subblim Pack Ergo Airpadding Morado precio: desde 23,77 € · Público",
+   "p": 0.83,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Super Toy Cars 2 PC precio: Steam Key desde 5,20 € · Público",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos indie baratos desde 0,08 €: compara 10.665 juegos (enero de 2027) · página 297 · Público",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Warsim: The Realm of Aslona precio: Steam Key desde 1,35 € · Público",
+   "p": 0.79,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Puma Magmax Nitro 2 Brightstride precio: desde 152,99 €",
+   "p": 0.9,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos indie baratos desde 0,08 €: compara 10.436 juegos (enero de 2027) · página 290 · Público",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Conductor VR PC precio: Steam Key desde 2,99 € · Público",
+   "p": 0.81,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Blackdecker Bxhba1501e Negro precio: desde 51,59 € · Público",
+   "p": 0.85,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Fabrilamp Akunadecor - Ventilador precio: desde 56,93 € · Público",
+   "p": 0.82,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "The Joylancer: Legendary precio: Steam Key desde 0,68 € · Público",
+   "p": 0.97,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "The Inner World Bundle PC precio: Steam Key desde 17 € · Público",
+   "p": 0.43,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "RWBY: Grimm Eclipse PC precio: Steam Key desde 15,57 € · Público",
+   "p": 0.81,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos indie baratos desde 0,08 €: compara 10.264 juegos (enero de 2027) · página 285 · Público",
+   "p": 0.86,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Juegos indie baratos desde 0,08 €: compara 10.317 juegos (enero de 2027) · página 286 · Público",
+   "p": 0.87,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Lattafa Angham Second Song precio: desde 24,88 € · Público",
+   "p": 0.92,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Luis de la Fuente, sobre la reacción de los aficionados al ver la copa de campeones del mundo: \"Estoy sorprendido\"",
+   "p": 0.99,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Dani Pedrosa sabe por lo que ha pasado Marc Márquez. \"Relaciono ese dolor y sufrimiento...\"",
+   "p": 0.78,
+   "motivo": "tema"
+  },
+  {
+   "medio": "lasexta",
+   "titulo": "Marc Márquez diseña a su piloto perfecto: una mezcla de Alex, Quartararo, Pedro Acosta y Jorge Martín",
+   "p": 0.95,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Jamaat holds National Rally in Bangladesh",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "La concejala socialista Alicia Moya",
+   "p": 0.9,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "2027 Vienna Philharmonic New Year's Concert in Vienna, Austria",
+   "p": 0.92,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "El Espanyol amenaza la felicidad del Barça",
+   "p": 0.78,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Muere Arthur Sales, futbolista del Mamelodi Sundowns",
+   "p": 0.97,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Simeone: \"Hemos hablado de lo que puede necesitar el equipo\"",
+   "p": 0.91,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Eder Sarabia: \"Es un maravilloso día para demostrar el equipo que somos\"",
+   "p": 0.97,
+   "motivo": "tema"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "La triste despedida de Andreu Buenafuente a su amigo Raúl Cimas: \"Eres irremplazable, compañero\"",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "El universo de 'La bola negra' de Los Javis, en una exposición en Barcelona",
+   "p": 0.97,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "Los mejores retiros de España para empezar bien 2027: reconectar con la pareja, mejorar la alimentación o escribir",
+   "p": 0.83,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "El tipo de dieta que favorece un envejecimiento más lento, según la ciencia",
+   "p": 0.51,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "telecinco",
+   "titulo": "La viñeta de Javirroyo: \"Nada\"",
+   "p": 0.99,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Cuponazo de la ONCE: resultado de hoy, viernes 1 de enero de 2027",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Esta es una de las mejores miniseries carcelarias de los últimos años: está basada en hechos reales y la puedes ver en un fin de semana",
+   "p": 0.88,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Euromillones: resultado del sorteo de hoy, viernes 1 de enero de 2027",
+   "p": 0.76,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Pablo Montoro: \"No puedes tener la excelencia si no das tu cuerpo y tu alma a la causa\"",
+   "p": 0.85,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Cuarteto Matrice, sembrar cuanto antes el interés por la música clásica: \"Se cree que las entradas son inasequibles, pero ver al Real Madrid cuesta 100 euros\"",
+   "p": 0.98,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "La envenenada herencia económica del sanchismo",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "De Alicante a Cuba",
+   "p": 0.96,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Ignacio Solsona, abogado laboralista, sobre las pensiones de viudedad: “Es suficiente con demostrar un mínimo de dos años de convivencia”",
+   "p": 0.36,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Madrid, el destino favorito de los turistas deportivos estadounidenses",
+   "p": 0.97,
+   "motivo": "tema"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Sissi emperatriz, toda la vida a caballo",
+   "p": 0.94,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Cóctel de desatinos",
+   "p": 1.0,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Bonoloto: Comprueba el resultado del sorteo de hoy, viernes 1 de enero de 2027",
+   "p": 0.95,
+   "motivo": "servicio"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "First Day of 2027 in Nepal",
+   "p": 0.93,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "publico",
+   "titulo": "Rebajas en perfumes: hasta -88% (enero 2027) · página 17",
+   "p": 0.91,
+   "motivo": "clasificador"
+  },
+  {
+   "medio": "larazon",
+   "titulo": "Isabel Sanchis, diseñadora del vestido de Cristina Pedroche: \"Nos da miedo que las críticas puedan cegar todo el trabajo de tanta gente\"",
+   "p": 0.85,
+   "motivo": "tema"
+  },
+  {
+   "medio": "europapress",
+   "titulo": "Italian President end-of-year address in Rome",
+   "p": 0.95,
+   "motivo": "clasificador"
+  }
+ ],
+ "medios": [
+  {
+   "medio": "publico",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Apublico.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "lasexta",
+   "feeds": [
+    {
+     "url": "https://www.lasexta.com/rss/351410.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://www.lasexta.com/rss/351711.xml",
+     "ok": true,
+     "articulos": 18
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alasexta.com%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 58,
+     "google_news": true
+    }
+   ],
+   "articulos": 94
+  },
+  {
+   "medio": "ser",
+   "feeds": [
+    {
+     "url": "https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml",
+     "ok": true,
+     "articulos": 19
+    }
+   ],
+   "articulos": 19
+  },
+  {
+   "medio": "rtve",
+   "feeds": [
+    {
+     "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+     "ok": true,
+     "articulos": 40
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Artve.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 33,
+     "google_news": true
+    }
+   ],
+   "articulos": 73
+  },
+  {
+   "medio": "elpais",
+   "feeds": [
+    {
+     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+     "ok": true,
+     "articulos": 138
+    }
+   ],
+   "articulos": 138
+  },
+  {
+   "medio": "elperiodico",
+   "feeds": [
+    {
+     "url": "https://www.elperiodico.com/es/rss/politica/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/internacional/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/economia/rss.xml",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://www.elperiodico.com/es/rss/sociedad/rss.xml",
+     "ok": true,
+     "articulos": 49
+    }
+   ],
+   "articulos": 199
+  },
+  {
+   "medio": "eldiario",
+   "feeds": [
+    {
+     "url": "https://www.eldiario.es/rss/",
+     "ok": true,
+     "articulos": 76
+    }
+   ],
+   "articulos": 76
+  },
+  {
+   "medio": "20minutos",
+   "feeds": [
+    {
+     "url": "https://www.20minutos.es/rss/",
+     "ok": true,
+     "articulos": 160
+    }
+   ],
+   "articulos": 160
+  },
+  {
+   "medio": "lavanguardia",
+   "feeds": [
+    {
+     "url": "https://www.lavanguardia.com/rss/home.xml",
+     "ok": true,
+     "articulos": 115
+    }
+   ],
+   "articulos": 115
+  },
+  {
+   "medio": "europapress",
+   "feeds": [
+    {
+     "url": "https://www.europapress.es/rss/rss.aspx",
+     "ok": true,
+     "articulos": 9
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Aeuropapress.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 109
+  },
+  {
+   "medio": "telecinco",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Atelecinco.es%2Fnoticias+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 39,
+     "google_news": true
+    }
+   ],
+   "articulos": 39
+  },
+  {
+   "medio": "elconfidencial",
+   "feeds": [
+    {
+     "url": "https://rss.elconfidencial.com/espana/",
+     "ok": true,
+     "articulos": 7
+    },
+    {
+     "url": "https://rss.elconfidencial.com/mundo/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/economia/",
+     "ok": true,
+     "articulos": 15
+    },
+    {
+     "url": "https://rss.elconfidencial.com/tecnologia/",
+     "ok": true,
+     "articulos": 15
+    }
+   ],
+   "articulos": 52
+  },
+  {
+   "medio": "ondacero",
+   "feeds": [
+    {
+     "url": "https://www.ondacero.es/rss/8286.xml",
+     "ok": true,
+     "articulos": 51
+    },
+    {
+     "url": "https://www.ondacero.es/rss/8145.xml",
+     "ok": true,
+     "articulos": 56
+    }
+   ],
+   "articulos": 107
+  },
+  {
+   "medio": "antena3",
+   "feeds": [
+    {
+     "url": "https://www.antena3.com/noticias/rss/4013050.xml",
+     "ok": true,
+     "articulos": 48
+    }
+   ],
+   "articulos": 48
+  },
+  {
+   "medio": "elmundo",
+   "feeds": [
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+     "ok": true,
+     "articulos": 22
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
+     "ok": true,
+     "articulos": 49
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml",
+     "ok": true,
+     "articulos": 43
+    },
+    {
+     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml",
+     "ok": true,
+     "articulos": 54
+    }
+   ],
+   "articulos": 168
+  },
+  {
+   "medio": "elespanol",
+   "feeds": [
+    {
+     "url": "https://www.elespanol.com/rss/",
+     "ok": true,
+     "articulos": 29
+    }
+   ],
+   "articulos": 29
+  },
+  {
+   "medio": "larazon",
+   "feeds": [
+    {
+     "url": "https://www.larazon.es/rss/portada.xml",
+     "ok": false,
+     "error": "HTTPError: HTTP Error 503: Service Unavailable"
+    },
+    {
+     "url": "https://news.google.com/rss/search?q=site%3Alarazon.es+when%3A1d&hl=es&gl=ES&ceid=ES:es",
+     "ok": true,
+     "articulos": 100,
+     "google_news": true
+    }
+   ],
+   "articulos": 100
+  },
+  {
+   "medio": "okdiario",
+   "feeds": [
+    {
+     "url": "https://okdiario.com/feed",
+     "ok": true,
+     "articulos": 48
+    },
+    {
+     "url": "https://okdiario.com/espana/feed",
+     "ok": true,
+     "articulos": 28
+    },
+    {
+     "url": "https://okdiario.com/internacional/feed",
+     "ok": true,
+     "articulos": 50
+    },
+    {
+     "url": "https://okdiario.com/economia/feed",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 176
+  },
+  {
+   "medio": "abc",
+   "feeds": [
+    {
+     "url": "https://www.abc.es/rss/2.0/portada/",
+     "ok": true,
+     "articulos": 24
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/espana/",
+     "ok": true,
+     "articulos": 7
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/internacional/",
+     "ok": true,
+     "articulos": 25
+    },
+    {
+     "url": "https://www.abc.es/rss/2.0/economia/",
+     "ok": true,
+     "articulos": 25
+    }
+   ],
+   "articulos": 81
+  },
+  {
+   "medio": "eldebate",
+   "feeds": [
+    {
+     "url": "https://www.eldebate.com/rss/home.xml",
+     "ok": true,
+     "articulos": 111
+    }
+   ],
+   "articulos": 111
+  },
+  {
+   "medio": "libertaddigital",
+   "feeds": [
+    {
+     "url": "https://feeds2.feedburner.com/libertaddigital/portada",
+     "ok": true,
+     "articulos": 133
+    }
+   ],
+   "articulos": 133
+  },
+  {
+   "medio": "cope",
+   "feeds": [
+    {
+     "url": "https://www.cope.es/rss/actualidad.xml",
+     "ok": true,
+     "articulos": 116
+    },
+    {
+     "url": "https://www.cope.es/api/es/actualidad/news/rss.xml",
+     "ok": true,
+     "articulos": 20
+    }
+   ],
+   "articulos": 136
+  },
+  {
+   "medio": "maldita",
+   "feeds": [
+    {
+     "url": "https://maldita.es/feed/",
+     "ok": true,
+     "articulos": 50
+    }
+   ],
+   "articulos": 50
+  },
+  {
+   "medio": "newtral",
+   "feeds": [
+    {
+     "url": "https://www.newtral.es/feed/",
+     "ok": true,
+     "articulos": 10
+    }
+   ],
+   "articulos": 10
+  },
+  {
+   "medio": "efeverifica",
+   "feeds": [
+    {
+     "url": "https://verifica.efe.com/feed/",
+     "ok": true,
+     "articulos": 30
+    }
+   ],
+   "articulos": 30
+  }
+ ]
+}
